@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05090d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d12"><meta name="description" content="HELIUM-278B — THE LAST SIGNAL. Demo 1."><title>HELIUM-278B — THE LAST SIGNAL · V2.4</title>
+<html lang="pt-BR"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05090d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d12"><meta name="description" content="HELIUM-278B — THE LAST SIGNAL. Demo 1."><title>HELIUM-278B — THE LAST SIGNAL · V2.5</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap');
 :root{--cyan:#8bc5c9;--white:#d7e1df;--muted:#8ba5a7;--line:#8bc5c955}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:var(--white);font-family:'IBM Plex Mono',monospace}#game{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1a3037,#05090d 100%)}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}@keyframes grain{50%{transform:translate(2%,-1%)}}.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 30%,rgba(0,0,0,.78) 100%)}.hud{position:absolute;inset:0;pointer-events:none;padding:clamp(12px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between}.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font:600 clamp(15px,2.4vw,22px) Rajdhani,sans-serif;letter-spacing:.22em}.brand small{display:block;font:9px 'IBM Plex Mono';letter-spacing:.15em;color:#789397;margin-top:4px}.chapter{text-align:right;font-size:9px;line-height:1.8;letter-spacing:.12em;color:#8ba5a7}.chapter b{color:#d6e5e2}.bottom{align-items:flex-end}.objective{font-size:9px;line-height:1.8;color:#91a9a9;max-width:65%;text-shadow:0 2px 8px #000}.objective strong{display:block;color:#dce8e5;font-size:10px;font-weight:500}.battery{width:115px;font-size:8px;color:#8da5a6;letter-spacing:.1em}.bar{height:3px;background:#263a3e;margin-top:6px}.bar i{display:block;height:100%;width:100%;background:#a6d4ce;transition:width .2s}.prompt{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);font-size:9px;letter-spacing:.1em;color:#d5e7e3;background:#050c10dd;border:1px solid var(--line);padding:10px 14px;opacity:0;white-space:nowrap;pointer-events:none}.prompt.show{opacity:1}.dialogue{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(700px,90%);padding:17px 20px;background:linear-gradient(135deg,#081116f5,#0c1c21f2);border:1px solid var(--line);box-shadow:0 18px 70px #000;display:none;z-index:4}.dialogue.show{display:block}.speaker{font-size:8px;letter-spacing:.2em;color:var(--cyan);margin-bottom:8px}.line{font:500 clamp(15px,2.2vw,19px) Rajdhani,sans-serif;line-height:1.5;min-height:28px}.continue{margin-top:10px;text-align:right;color:#7f9c9f;font-size:8px}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#03080bea;z-index:8;padding:20px}.panel{width:min(590px,100%);max-height:90%;overflow:auto;border:1px solid var(--line);background:linear-gradient(145deg,#112228f5,#050c10fa);padding:clamp(20px,5vw,40px);box-shadow:0 30px 100px #000}.eyebrow{font-size:8px;letter-spacing:.22em;color:#85b9bc}.title{font:700 clamp(36px,8vw,60px)/.95 Rajdhani,sans-serif;letter-spacing:.08em;margin:16px 0 8px}.subtitle{font:500 14px Rajdhani,sans-serif;letter-spacing:.3em;color:#8db6b7}.rule{height:1px;background:linear-gradient(90deg,#83b9ba,transparent);margin:20px 0}.desc{font-size:10px;line-height:2;color:#9bb0af}.btn{margin-top:17px;background:transparent;border:1px solid var(--cyan);color:#dce9e6;padding:12px 16px;font:500 9px 'IBM Plex Mono';letter-spacing:.13em;cursor:pointer}.btn:active,.choice:active{background:#18363a}.hint{font-size:8px;color:#6e898c;margin-top:13px;line-height:1.8}.touch{position:absolute;bottom:78px;left:16px;right:16px;display:none;justify-content:space-between;pointer-events:none;z-index:3}.touchgroup{display:flex;gap:9px}.touch button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid #71999a66;background:#08171bbd;color:#d4e5e1;font-size:19px;backdrop-filter:blur(8px);touch-action:none}.touch button:active{background:#31545a}.touch .interactBtn{font-size:9px;width:66px;border-radius:28px}.flash{position:absolute;inset:0;background:#d8ffff;opacity:0;pointer-events:none}.flash.hit{animation:flash .3s}@keyframes flash{to{opacity:0}}.status{position:absolute;top:82px;left:clamp(12px,3vw,28px);font-size:7px;letter-spacing:.13em;color:#769397;opacity:.85;pointer-events:none}.filmflash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 70% 42%,#91d2cc18,transparent 45%)}.filmflash.active{animation:pulse 5s ease-in-out infinite}.hud{filter:drop-shadow(0 2px 5px #000)}canvas{image-rendering:pixelated;filter:contrast(1.16) saturate(.68) brightness(.88)}.vignette{background:radial-gradient(ellipse at 50% 46%,transparent 24%,rgba(0,0,0,.38) 68%,rgba(0,0,0,.88) 100%)}@keyframes pulse{50%{opacity:.8}}.toolrow{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:3}.toolrow button{background:#071318dd;border:1px solid var(--line);color:#b9d1ce;padding:9px 10px;font:8px 'IBM Plex Mono';letter-spacing:.08em;backdrop-filter:blur(6px)}.modal{position:absolute;inset:0;background:#02070bea;z-index:7;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal .panel{width:min(540px,100%)}.itemlist{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{border:1px solid #78999a66;padding:7px 9px;font-size:8px;color:#c8d8d5}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;background:#0b1a20;border:1px solid #64888b66;color:#d7e1df;font:9px 'IBM Plex Mono'}.meter{height:4px;background:#203238;margin:10px 0}.meter i{display:block;height:100%;background:#a6d4ce}.danger{color:#d28b7d}.small{font-size:8px;color:#809a9b;line-height:1.8}.progress{position:absolute;left:50%;top:17px;transform:translateX(-50%);font-size:7px;letter-spacing:.12em;color:#739397;pointer-events:none;text-align:center}@media(pointer:coarse),(max-width:700px){.touch{display:flex}.bottom{margin-bottom:67px}.prompt{bottom:25%}.dialogue{bottom:17%}.battery{width:90px}.chapter{font-size:7px}.toolrow{right:7px;top:auto;bottom:145px;transform:none}.toolrow button{padding:8px 7px;font-size:7px}.status{top:72px}.progress{top:55px}}
@@ -121,8 +121,21 @@
 #caption{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom));z-index:4;background:#000c;border:1px solid #8bc5c955;padding:5px 12px;font-size:12px;letter-spacing:.12em;color:#e8f2ee;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}#caption.on{opacity:1}
 #game.big .dialogue,#game.big .prompt,#game.big .status,#game.big .objective,#game.big #caption,#game.big .modal .panel,#game.big #cineBox{zoom:1.22}
 #game.left .touch{flex-direction:row-reverse}
+#toast{position:absolute;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-30px);z-index:5;background:#050b0eee;border:1px solid #8bc5c9;padding:7px 16px;text-align:center;font-size:13px;letter-spacing:.14em;color:#e8f2ee;opacity:0;pointer-events:none}
+#toast small{font-size:8px;letter-spacing:.3em;color:#8bc5c9}#toast.on{animation:toastfx 3.6s ease-out}
+@keyframes toastfx{0%{opacity:0;transform:translate(-50%,-30px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#toast{left:12px;top:calc(12px + env(safe-area-inset-top));transform:none;text-align:left;overflow:hidden;border-color:#bfffee;background:#06141a;box-shadow:0 0 0 rgba(139,197,201,0)}
+#toast::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(220,255,248,.55),transparent);transform:skewX(-20deg)}
+#toast.on{animation:toastin 4s ease-out}#toast.on::after{animation:toastshine 1.1s .25s ease-out}
+@keyframes toastin{0%{opacity:0;transform:translateX(-24px);box-shadow:0 0 0 rgba(139,197,201,0)}8%{opacity:1;transform:translateX(0);box-shadow:0 0 26px rgba(139,255,225,.9)}30%{box-shadow:0 0 14px rgba(139,255,225,.55)}60%{box-shadow:0 0 20px rgba(139,255,225,.7)}85%{opacity:1;box-shadow:0 0 12px rgba(139,255,225,.4)}100%{opacity:0;transform:translateX(-14px);box-shadow:0 0 0 rgba(139,197,201,0)}}
+@keyframes toastshine{from{left:-60%}to{left:130%}}
+#game.calm #toast.on::after{animation:none}
+#toast{top:calc(78px + env(safe-area-inset-top))}
+#doorTimer{position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:99999;color:#ff4a3a;font:700 15px monospace;letter-spacing:.28em;text-shadow:0 0 12px #ff2a1a;pointer-events:none;animation:dtpulse .8s infinite;display:none;background:#1a0505cc;border:1px solid #ff4a3a88;padding:5px 14px}
+@keyframes dtpulse{0%,100%{opacity:1}50%{opacity:.35}}
+#bloodTag{position:fixed;right:12px;top:calc(130px + env(safe-area-inset-top));z-index:99998;color:#e04a4a;font:11px monospace;letter-spacing:.18em;text-shadow:0 0 8px #800;pointer-events:none;display:none;background:#1a0505cc;padding:4px 9px;border-left:2px solid #a01010}
 </style></head><body><div id="game"><canvas id="scene"></canvas><div class="grain"></div><div class="vignette"></div><div class="hud"><div class="top"><div class="brand">HELIUM-278B<small>FIELD RECORD // VESPER SECTOR</small></div><div class="chapter">CHAPTER 01<br><b>THE AWAKENING</b><br><span id="clock">YEAR 27 · 06:14</span></div></div><div class="bottom"><div class="objective"><strong id="objective">OBJETIVO: ACORDE</strong><span id="subobjective">Descubra onde está e encontre uma saída.</span></div><div class="battery">LANTERNA <span id="batteryText">100%</span><div class="bar"><i id="batteryBar"></i></div></div></div></div><div class="status" id="status">ATMOSPHERIC MONITOR // SIGNAL UNSTABLE</div><div class="progress" id="progress">SAFEPOINT-12 · 01 / 09</div><div class="filmflash" id="filmflash"></div><div class="prompt" id="prompt">[ E ] INTERAGIR</div><div class="dialogue" id="dialogue"><div class="speaker" id="speaker"></div><div class="line" id="line"></div><div class="continue">TOQUE / ENTER PARA CONTINUAR ▸</div></div><div class="toolrow"><button id="invBtn">INVENTÁRIO</button><button id="logBtn">REGISTROS</button><button id="mapBtn">MAPA</button><button id="pauseBtn">❚❚ SOM</button></div><div class="touch"><div class="touchgroup"><button id="left">←</button><button id="right">→</button></div><div class="touchgroup act"><button class="small2" id="crouchBtn">AGACHAR</button><button class="small2" id="runBtn">CORRER</button><button id="flashBtn" aria-label="Lanterna">◉</button><button class="interactBtn" id="useBtn">USAR</button></div></div><div class="flash" id="flash"></div>
-<div class="overlay intro-screen" id="intro"><div class="intro-backdrop"><div class="intro-grid"></div><div class="intro-scan"></div><div class="distant-city"></div><div class="intro-water"></div><div class="intro-signal">NO SIGNAL <i></i> SIGNAL FOUND</div></div><div class="panel intro-panel"><div class="intro-topline"><span>HELIX CORPORATION</span><span>ARCHIVE NODE 09 // VESPER</span></div><div class="eyebrow">EMERGENCY ARCHIVE · CLASSIFIED</div><div class="title intro-title">HELIUM-<br><span>278B</span></div><div class="subtitle">THE LAST SIGNAL</div><div style="margin-top:10px;font-size:11px;letter-spacing:.3em;color:#d9e6e0">VERSÃO 2.4</div><div class="intro-divider"><span></span><b>TRANSMISSION RECOVERED</b><span></span></div><div class="intro-meta"><span>YEAR 27</span><span>VESPER · UNKNOWN DATE</span><span>STATUS: CRITICAL</span></div><div class="desc intro-desc">O sinal de emergência de Vesper foi interrompido há 27 anos. Hoje, um transmissor voltou a chamar pelo seu nome.<br><br><span class="radio-quote">“Noah… se estiver me ouvindo, não olhe pela janela.”</span></div><button class="btn intro-start" id="start"><span>▶</span> INICIAR EXPERIÊNCIA</button><button class="btn intro-start" id="demo2Btn" style="margin-top:9px">DEMO 2 · THE VOICE BELOW</button><button class="btn intro-start" id="soundBtn" style="margin-top:9px">AJUSTAR SOM</button><div class="intro-footer"><div class="control-note">A D / SETAS · MOVER<br>SHIFT CORRER · S AGACHAR<br>E · INTERAGIR &nbsp; F · LANTERNA<br>ENTER · CONTINUAR</div><div class="helix-seal"><b>H</b><small>HELIX<br>09</small></div><div class="control-note right-note">MOBILE<br>CONTROLES NA TELA<br>ARQUIVO DE CAMPO // 001</div></div></div></div>
+<div class="overlay intro-screen" id="intro"><div class="intro-backdrop"><div class="intro-grid"></div><div class="intro-scan"></div><div class="distant-city"></div><div class="intro-water"></div><div class="intro-signal">NO SIGNAL <i></i> SIGNAL FOUND</div></div><div class="panel intro-panel"><div class="intro-topline"><span>HELIX CORPORATION</span><span>ARCHIVE NODE 09 // VESPER</span></div><div class="eyebrow">EMERGENCY ARCHIVE · CLASSIFIED</div><div class="title intro-title">HELIUM-<br><span>278B</span></div><div class="subtitle">THE LAST SIGNAL</div><div style="margin-top:10px;font-size:11px;letter-spacing:.3em;color:#d9e6e0">VERSÃO 2.5</div><div class="intro-divider"><span></span><b>TRANSMISSION RECOVERED</b><span></span></div><div class="intro-meta"><span>YEAR 27</span><span>VESPER · UNKNOWN DATE</span><span>STATUS: CRITICAL</span></div><div class="desc intro-desc">O sinal de emergência de Vesper foi interrompido há 27 anos. Hoje, um transmissor voltou a chamar pelo seu nome.<br><br><span class="radio-quote">“Noah… se estiver me ouvindo, não olhe pela janela.”</span></div><button class="btn intro-start" id="start"><span>▶</span> INICIAR EXPERIÊNCIA</button><button class="btn intro-start" id="soundBtn" style="margin-top:9px">AJUSTAR SOM</button><div class="intro-footer"><div class="control-note">A D / SETAS · MOVER<br>SHIFT CORRER · S AGACHAR<br>E · INTERAGIR &nbsp; F · LANTERNA<br>ENTER · CONTINUAR</div><div class="helix-seal"><b>H</b><small>HELIX<br>09</small></div><div class="control-note right-note">MOBILE<br>CONTROLES NA TELA<br>ARQUIVO DE CAMPO // 001</div></div></div></div>
 <div id="cine"><button id="skipBtn">PULAR ▸▸</button><div id="cineBox"><div id="cineWho"></div><div id="cineText"></div><small>toque para continuar</small></div></div><div id="choice"><div class="panel"><div class="eyebrow">HELIX // MEMÓRIA DE SESSÃO</div><h2 id="choiceTitle"></h2><p id="choiceInfo"></p><button id="keepBtn" class="opt"></button><button id="wipeBtn" class="opt red"></button><button id="backBtn" class="btn">VOLTAR</button></div></div><div id="tapGo">TOQUE PARA ENTRAR NA DEMO 2</div><div class="modal" id="modal"><div class="panel"><div class="eyebrow" id="modalEyebrow">SAFEPOINT-12</div><div class="title" id="modalTitle" style="font-size:34px">INVENTÁRIO</div><div class="rule"></div><div class="desc" id="modalBody"></div><div id="modalExtra"></div><button class="btn" id="closeModal">FECHAR</button></div></div>
 <div class="overlay ending-screen" id="ending" style="display:none"><div class="ending-backdrop"><div class="ending-city"></div><div class="ending-beacon"></div><div class="ending-rain"></div></div><div class="panel demo-complete ending-panel"><div class="ending-topline"><span>HELIX-09 // VESPER SECTOR</span><span>ARCHIVE CLOSED</span></div><div class="eyebrow">INCOMING TRANSMISSION · 07:19</div><div class="ending-signal"><i></i><span> SIGNAL LOST </span><i></i></div><div class="title ending-title">SESSION<br>18</div><div class="subtitle">HELIUM-278B <b> / </b> THE LAST SIGNAL</div><div class="rule"></div><div class="ending-quote">“Se você ainda for meu irmão,<br><strong>vai saber.</strong>”</div><div class="desc ending-story">Você atravessou SAFEPOINT-12, Vesper e a HELIX-09. Dezessete sessões vieram antes desta. A casa de Elena ainda espera, e ninguém sabe qual Noah vai chegar até ela.</div><div class="demo-stamp"><span>ARQUIVO DE CAMPO · 001</span><b>DEMO 01 FINALIZADA</b><small>CAPÍTULOS 01–03 // 20 SALAS</small></div><div class="ending-thanks"><b>OBRIGADO POR JOGAR</b><span>O PRÓXIMO SINAL AINDA NÃO FOI RECEBIDO.</span><strong>A DEMO 2 COMEÇOU</strong></div><button class="btn ending-replay" id="toD2">▶ &nbsp; CONTINUAR PARA A DEMO 2</button> <button class="btn ending-replay" >↺ &nbsp; REINICIAR DEMO 1</button><div class="hint ending-foot">HELIUM-278B · THE LAST SIGNAL <span>TRANSMISSÃO ENCERRADA // FIM DO REGISTRO</span></div></div></div></div>
 <script>
@@ -260,7 +273,7 @@ const SFX={
  sting:()=>{[233,247,466].forEach(f=>tone(f,1.6,{type:'sawtooth',g:.035,bus:'music',a:.02}));hiss(.7,{f:5000,to:300,g:.12})},
  wrong:()=>tone(150,.28,{type:'square',to:100,g:.05}),
  breath:g=>hiss(.75,{f:750,q:1.6,g,a:.35}),
- heart:g=>{tone(62,.14,{g});later(.19,at=>tone(52,.16,{at,g:g*.7}))}
+ heart:(g=.16)=>{tone(62,.14,{g});later(.19,at=>tone(52,.16,{at,g:g*.7}))}
 };
 /* trilhas geradas em tempo real: [andamento, acordes(semitons), timbre, densidade de melodia] */
 const MOODS={
@@ -282,7 +295,7 @@ const MOODS={
  chairs:[.9,[[0,6,11],[0,5,11],[-1,6,10],[0,6,13]],'sine',.1,104],
  ending:[.75,[[0,7,16],[-3,4,12],[-7,0,9],[-5,2,11]],'triangle',.4,98]
 };
-function mood(){if(ended)return 'ending';if(!started)return 'menu';if(cine)return 'cine';const k=K();if(k>=20&&A.oneT<=t&&!(enemy.on&&enemy.mode!=='gone'))return k===23?'chairs':k>=30?'deep':k>=26?'abyss':'home';if(enemy.on&&enemy.mode==='chase'&&!hidden)return 'chase';if(k===18)return 'hollow';if(enemy.on&&enemy.mode!=='gone')return 'creature';if(A.oneT>t)return 'reveal';return k===0?'shelter':k===13||k===14?'school':k===15?'hospital':k>=16?'helix':CHAPTER(k)[0]==='02'?'vesper':'explore'}
+function mood(){if(ended)return 'ending';if(!started)return 'menu';if(cine)return 'cine';const k=K();if(k>=20&&A.oneT<=t&&!(enemy.on&&enemy.mode!=='gone'))return k===23?'chairs':k===30?'deep':k>=26?'abyss':'home';if(enemy.on&&enemy.mode==='chase'&&!hidden)return 'chase';if(k===18)return 'hollow';if(enemy.on&&enemy.mode!=='gone')return 'creature';if(A.oneT>t)return 'reveal';return k===0?'shelter':k===13||k===14?'school':k===15?'hospital':k>=16?'helix':CHAPTER(k)[0]==='02'?'vesper':'explore'}
 function sequencer(){
  if(!A.c||A.c.state!=='running')return;const now=A.c.currentTime;if(A.next<now)A.next=now+.05;
  const name=mood(),[beat,chords,wave,mel,root]=MOODS[name],duck=hidden?.3:1;
@@ -407,7 +420,7 @@ function render(){
  /* brilho do que pode ser examinado */
  for(const o of objectsHere()){if(o.id==='back'||o.id==='passage'||o.id==='next')continue;const x=o.x/2;if(near&&near.id===o.id){R(ctx,x-1,FLOOR-96+Math.sin(t*4)*2,3,3,'#d8fff0');R(ctx,x,FLOOR-92+Math.sin(t*4)*2,1,3,'#d8fff0')}else if((t*1.4+x*.07)%3<.18)R(ctx,x,FLOOR-28,2,2,'#cfeee2')}
  if(k===12){const fx=392,tl=flags.diverTilt?3:0;R(ctx,fx-20,118,44,90,'#0b151a');E(ctx,fx+tl,104,7,7,'#56492f');E(ctx,fx+1+tl,104,2,2,'#8fe8d8');R(ctx,fx-5,110,10,14,'#1c2a28')}
- if(enemy.on&&enemy.mode!=='gone'){(k===7||k===28)?drawDiver(enemy.x):(k===18||k===25)?drawHollow(enemy.x,FLOOR):drawMemory(enemy.x)}
+ if(enemy.on&&enemy.mode!=='gone'){(k===7||k===28)?drawDiver(enemy.x):(k===18||k===25||k===31||k===36||k===37||k===38)?drawHollow(enemy.x,FLOOR):drawMemory(enemy.x)}
  drawLockers();if(k===23)drawChairs();drawGhost();if(!hidden)drawNoah();
  const water=k===4?FLOOR-6-(flags.valve?0:4):k===7?FLOOR+14:k===5?FLOOR+10:k===10?FLOOR+12:k===12?FLOOR+16:0;
  if(water&&!vol.lite){const h=VH-water;ctx.save();ctx.globalAlpha=.28;ctx.translate(0,water*2);ctx.scale(1,-1);for(let y=0;y<h;y+=2)ctx.drawImage(buf,0,water-y-2,VW,2,Math.sin(t*2+y*.4)*2,water-y-2,VW,2);ctx.restore();R(ctx,0,water,VW,h,'rgba(24,82,92,.42)');for(let i=0;i<16;i++)R(ctx,(i*67+t*11)%VW,water+(i*13)%h,12+i%4*6,1,'#9fd0cc55')}
@@ -464,7 +477,7 @@ function openPuzzle(id){
  if(!matchMedia('(pointer:coarse)').matches)field.focus();
 }
 function solved(id){
- SFX.lock();A.oneT=t+9;if(['box','cab','arch'].includes(id)){solvedNew(id);return}if(['inter','clock','cipher','capsule'].includes(id)){solvedD2(id);return}
+ SFX.lock();A.oneT=t+9;if(['box','cab','arch'].includes(id)){solvedNew(id);return}if(['inter','clock','cipher','capsule'].includes(id)){solvedD2(id);return}if(id==='elenaTerm'){solvedD7();return}if(['seq1','seq2','seq3','mirrors','tapes'].includes(id)){solvedD8(id);return}
  if(id==='panel'){addItem('ENERGIA RESTAURADA');SFX.zap();SFX.machine();say('power');objective('INVESTIGUE A OBSERVAÇÃO','A energia voltou. A porta interna foi liberada.')}
  if(id==='terminal'){record('PROJECT MEMORY · RESUMO','O sistema reproduz padrões comportamentais, memórias autobiográficas e respostas emocionais. O organismo produziu respostas que não estavam presentes nos dados originais.');say('terminal');objective('SIGA PARA O LABORATÓRIO','O terminal liberou o acesso ao setor de pacientes.')}
  if(id==='valve'){addItem('COMPORTA LIBERADA');SFX.water();SFX.alarm();say('valveOpen');spawnEnemy(6);$('status').textContent='MOVIMENTO DETECTADO // SETOR INFERIOR';objective('SOBREVIVA E ENCONTRE A SAÍDA','Algo entrou no setor. Agache, não corra e use o armário de serviço.')}
@@ -476,13 +489,13 @@ function solved(id){
 roomObjects[0].forEach(o=>{if(o.id==='window')o.x=636});
 roomObjects[1].push({id:'fuseNote',x:235,label:'PAPEL PRESO AO FUSÍVEL A'});
 roomObjects[2].push({id:'memo',x:440,label:'MEMORANDO RASGADO'});
-function objectsHere(){let l=roomObjects[K()].slice();if(room>0&&![20,25,26,28,29,30].includes(room))l.unshift({id:'back',x:24,label:'VOLTAR AO SETOR ANTERIOR'});if(K()===1&&!flags.fuseA)l=l.filter(o=>o.id!=='fuseNote');l.forEach(o=>o.hide=['closet','closet2','metroHide'].includes(o.id));return l}
+function objectsHere(){let l=roomObjects[K()].slice();if(room>0&&![20,25,26,28,29,30,31,32,33,34].includes(room))l.unshift({id:'back',x:24,label:'VOLTAR AO SETOR ANTERIOR'});if(K()===1&&!flags.fuseA)l=l.filter(o=>o.id!=='fuseNote');l.forEach(o=>o.hide=['closet','closet2','metroHide'].includes(o.id));return l}
 const OBJ={0:['ACORDE','Descubra onde está e encontre uma saída.'],1:['RESTAURE A ENERGIA','Encontre os dois fusíveis e reinicie o painel B-7.'],2:['INVESTIGUE A OBSERVAÇÃO','Encontre evidências sobre o projeto e acesse o terminal.'],3:['DESCUBRA O QUE A HELIX FEZ','Investigue os arquivos e encontre a chave inferior.'],4:['ALCANCE A SAÍDA','Libere a comporta e atravesse o setor inundado.'],5:['ATRAVESSE VESPER','Siga a avenida até a ponte.'],6:['INVESTIGUE O APARTAMENTO 17','Encontre a origem da gravação.'],7:['RESTAURE A ESTAÇÃO','Faça silêncio e encontre o painel.'],8:['ENVIE O ÚLTIMO SINAL','Sintonize a antena e responda à transmissão.']};
 function objective(a,b){$('objective').textContent='OBJETIVO: '+a;$('subobjective').textContent=b}
 function addItem(x){if(!inv.includes(x)){inv.push(x);SFX.pickup()}}
 function record(title,body){if(!records.some(r=>r.title===title)){records.push({title,body});SFX.paper();$('status').textContent='NOVO REGISTRO ARQUIVADO'}}
 function spawnEnemy(grace){if(QA)return;enemy.on=true;enemy.x=440;enemy.dir=-1;enemy.mode='gone';enemy.timer=grace}
-function setRoom(n,fromRight){room=n;locker=null;player.x=fromRight?430:44;player.dir=fromRight?-1:1;hidden=false;enemy.on=false;const k=ORDER[n];if(k===7||k===18||k===25||k===28||(k===4&&flags.valve))spawnEnemy(k===18?7:8);camX=player.x-120;
+function setRoom0(n,fromRight){room=n;locker=null;player.x=fromRight?430:44;player.dir=fromRight?-1:1;hidden=false;enemy.on=false;const k=ORDER[n];if(k===7||k===18||k===25||k===28||k===32||(k===4&&flags.valve))spawnEnemy(k===18?7:8);camX=player.x-120;
  const min=374+n*5,c=CHAPTER(k);document.querySelector('.chapter').innerHTML=`CHAPTER ${c[0]}<br><b>${c[1]}</b><br><span id="clock">YEAR 27 · ${String(min/60|0).padStart(2,'0')}:${String(min%60).padStart(2,'0')}</span>`;$('progress').textContent=progressText(n);objective(...(OBJS[k]||OBJ[k]));$('status').textContent='SETOR '+(n+1)+' // SINAL INSTÁVEL';roomInit(k);save()}
 function save0(){if(started&&!ended)store.set(SAVE,{room,flags,inv,records,battery,x:hidden?hideX:player.x,obj:[$('objective').textContent,$('subobjective').textContent]})}
 function go(n){SFX.door();if(K()===10)flags.leftBath=true;const k=ORDER[n],cut={5:'leave',16:'toHelix',18:'hollow',25:'toMaze',26:'ch5'}[k],enter=()=>{if(!flags['in_'+k]){flags['in_'+k]=true;say(ENTER[k])}save()};setRoom(n,false);if(cut&&!flags['cut_'+k]){flags['cut_'+k]=true;play(cut,enter)}else enter()}
@@ -495,7 +508,7 @@ function interact(){
  if(cine){tapCine();return}if(dialogue){advance();return}if(modalOpen()||!started||ended||paused)return;
  if(locker)return;if(hidden){locker={out:true,p:0};SFX.door();return}if(!near)return;const id=near.id,first=!flags['seen_'+id+K()];flags['seen_'+id+K()]=true;player.act=.45;SFX.button();
  const note=(title,body,line)=>{record(title,body);say(line||id)};
- if(interactD4(id,first)||interactD3(id,first)){save();return}
+ if(interactD7(id,first)||interactD4(id,first)||interactD3(id,first)){save();return}
  if(interactD2(id,first)){save();return}
  if(interactNew(id,first)){save();return}
  switch(id){
@@ -562,7 +575,7 @@ function updateEnemy(dt){
  if(hidden){if(enemy.mode==='chase')enemy.mode='patrol';const hx=hideX;if(enemy.mode==='patrol'){enemy.dir=hx>enemy.x?1:-1;enemy.x+=enemy.dir*34*dt;if(Math.abs(enemy.x-hx)<12){enemy.mode='linger';enemy.timer=3.5}}else if(enemy.mode==='linger'){enemy.timer-=dt;if(enemy.timer<=0){enemy.mode='gone';enemy.timer=12;$('status').textContent='OS PASSOS SE AFASTARAM'}}return}
  const sense0=[18,25].includes(K())?noise>(vol.easy?75:55)||(flashlight&&ad<320)||ad<(flags.dark?(player.crouch?16:40):(player.crouch?45:130)):noise>(vol.easy?75:55)||ad<(player.crouch&&!player.move?30:front?(flashlight?200:player.crouch?55:120):40);
  const sense=traitSense(sense0,ad);if(sense&&enemy.mode!=='chase'){enemy.mode='chase';[18,25].includes(K())?SFX.hollow():SFX.growl(1);scare=.8;$('status').textContent='ELE VIU VOCÊ // ESCONDA-SE'}
- if(enemy.mode==='chase'){enemy.dir=d>0?1:-1;enemy.x+=enemy.dir*(vol.easy?44:58)*traitSpeed(dt)*dt;if(ad>230&&noise<30)enemy.mode='patrol'}
+ if(enemy.mode==='chase'){enemy.dir=d>0?1:-1;enemy.x+=enemy.dir*(seqChase?(vol.easy?96:112):(vol.easy?44:58)*traitSpeed(dt))*dt;if(!seqChase&&ad>230&&noise<30)enemy.mode='patrol'}
  else{enemy.mode='patrol';enemy.x+=enemy.dir*24*dt;if(enemy.x<30)enemy.dir=1;if(enemy.x>450)enemy.dir=-1}
  if(!locker&&Math.abs(player.x-enemy.x)<15){die();return}
 }
@@ -585,7 +598,7 @@ let lf=0;function frame(ts){const dt=Math.min((ts-last)/1000||0,.05);last=ts;if(
 /* ====== EXPANSÃO v2: 20 salas, cutscenes e a bíblia narrativa ====== */
 const NAMES={0:'SAFEPOINT-12 · ABRIGO',9:'CORREDOR PRINCIPAL',10:'BANHEIRO',1:'SETOR DE MANUTENÇÃO',11:'DORMITÓRIOS',2:'SALA DE OBSERVAÇÃO',3:'LABORATÓRIO HELIX',4:'ARMAZENAMENTO INUNDADO',5:'VESPER · RUA LESTE',12:'VESPER · PONTE NORTE',13:'ESCOLA DE VESPER',14:'ESCOLA · SALA 204',15:'HOSPITAL DE VESPER',6:'APARTAMENTO 17',7:'ESTAÇÃO SUBTERRÂNEA',8:'TORRE DE COMUNICAÇÃO',16:'HELIX-09 · RECEPÇÃO',17:'HELIX-09 · ARQUIVO DE PACIENTES',18:'HELIX-09 · CORREDORES VIVOS',19:'HELIX-09 · PRESERVAÇÃO'};
 const OBJS={9:['EXPLORE O CORREDOR','Há água correndo atrás de uma porta.'],10:['VERIFIQUE O BANHEIRO','Alguém deixou a torneira aberta.'],11:['ATRAVESSE OS DORMITÓRIOS','Siga para a sala de observação.'],12:['ATRAVESSE A PONTE','Encontre o que foi deixado do outro lado.'],13:['PROCURE ELENA NA ESCOLA','O sistema de som ainda funciona.'],14:['ABRA O ARMÁRIO DO PROFESSOR','Descubra em que ordem a turma se calou.'],15:['PASSE PELO HOSPITAL','O armário da médica guarda a chave da ala.'],16:['ENTRE NA HELIX-09','Descubra o que a HELIX escondia.'],17:['ABRA O ARQUIVO','As gavetas travam se abertas fora de ordem.'],18:['ESCAPE DO THE HOLLOW','Ele não enxerga. Procura luz e barulho.'],19:['ENCONTRE O TERMINAL','Alguém está esperando por você.']};
-const CHAPTER=k=>k>=26?['05','THE MEMORY']:k>=20?['04','THE VOICE BELOW']:[0,9,10,1,11,2,3,4].includes(k)?['01','THE AWAKENING']:k>=16?['03','THE HELIX FILES']:['02','THE SILENT CITY'];
+const CHAPTER=k=>k>=31?['06','THE LAST SIGNAL']:k>=26?['05','THE MEMORY']:k>=20?['04','THE VOICE BELOW']:[0,9,10,1,11,2,3,4].includes(k)?['01','THE AWAKENING']:k>=16?['03','THE HELIX FILES']:['02','THE SILENT CITY'];
 const ENTER={9:'enterHall',10:'enterBath',1:'enterMaint',11:'enterDorm',2:'enterObs',3:'enterLab',4:'enterFlood',5:'enterCity',12:'enterBridge',13:'enterSchool',14:'enter204',15:'enterHosp',6:'enterApt',7:'enterMetro',8:'enterTower',16:'enterHelix',17:'enterArchive',18:'enterAlive',19:'enterPres'};
 const add=(k,list)=>{roomObjects[k]=(roomObjects[k]||[]).concat(list)};
 const O=(id,x,label)=>({id,x,label});
@@ -722,7 +735,7 @@ function interactNew(id,first){
  return true;
 }
 scripts.photoCall=[['NOAH VANCE','Quem está fazendo isso?'],['ELENA VANCE','Você encontrou a fotografia?'],['NOAH VANCE','Como você sabe disso?'],['ELENA VANCE','Porque eu estava lá.'],['NOAH VANCE','Quando?'],['ELENA VANCE','Quando você morreu.'],['NOAH VANCE','Elena… do que você está falando?']];
-function ending(){play('final',()=>{const all=SECRET.every(s=>records.some(r=>r.title===s));const done=()=>{store.set(SAVE,{room:20,flags,inv,records,battery,x:44,d1:true});ended=true;enemy.on=false;$('ending').style.display='flex';endStats()};all?play('orpheus',done):done()})}
+function ending(){play('final',()=>{const all=SECRET.every(s=>records.some(r=>r.title===s));const done=()=>{flags.endD1=true;store.set(SAVE,{room:20,flags,inv,records,battery,x:44,d1:true});ended=true;enemy.on=false;$('ending').style.display='flex';endStats()};all?play('orpheus',done):done()})}
 
 /* ---------- CUTSCENES ---------- */
 let cine=null,locker=null;
@@ -929,7 +942,7 @@ function travelUpdate(move,dt){
  if(travel>880&&!flags.dp4){flags.dp4=true;play('deep',()=>play('epilogue',()=>endDemo2()))}
  if(travel>400&&Math.random()<dt*.35)glitch();
 }
-function die0(){if(dead||cine)return;dead=true;flags.deaths=(flags.deaths||0)+1;const n=18+flags.deaths,L=deathLines()||['Noah acorda de novo. Ninguém lembra a parte em que ele morreu.','A sessão anterior foi descartada.','Você já morreu aqui antes. Só não se lembra.','Quantas vezes até a memória parar de doer?'];CUTS.death=[['black',3,'','SESSÃO '+n+'\nSINAL RESTAURADO',['hollow','growl']],['black',4,'',L[(flags.deaths-1)%L.length],['heart','breathe']]];scare=1;shake=.4;flashlight=false;hidden=false;play('death',()=>{dead=false;setRoom(room,false)})}
+function die0(){if(dead||cine)return;dead=true;flags.deaths=(flags.deaths||0)+1;const n=18+flags.deaths,L=deathLines()||['Noah acorda de novo. Ninguém lembra a parte em que ele morreu.','A sessão anterior foi descartada.','Você já morreu aqui antes. Só não se lembra.','Quantas vezes até a memória parar de doer?'];CUTS.death=[['black',3,'','SESSÃO '+n+'\nSINAL RESTAURADO',['hollow','growl']],['black',4,'',L[(flags.deaths-1)%L.length],['heart','breathe']]];scare=1;shake=.4;flashlight=false;hidden=false;play('death',()=>{dead=false;const ri=[31,36,37,38].includes(K())&&!flags.seqDone?31:room;setRoom(ri,false)})}
 function endDemo2(){if(ended)return;flags.endD2=true;save();ended=true;const e=$('ending');e.querySelector('.ending-title').innerHTML='THE<br>MEMORY';e.querySelector('.ending-quote').innerHTML='“Todos vocês<br><strong>estão.</strong>”';e.querySelector('.ending-story').textContent='Você desceu até o fundo do oceano e ouviu a coisa que chamava pelo seu nome. Ela falou com a sua voz. Em algum lugar acima, outra versão sua caminha para casa.';e.querySelector('.demo-stamp b').textContent='DEMO 02 FINALIZADA';e.querySelector('.demo-stamp small').textContent='CAPÍTULOS 04–05 // 11 SALAS';e.querySelector('.ending-thanks strong').textContent='AGUARDE A DEMO 3';$('toD2').style.display='none';e.style.display='flex';endStats()}
 function interactD3(id,first){
  const doc=(title,body,line)=>{record(title,body);say(line||'docRead')};
@@ -1009,21 +1022,21 @@ addEventListener('pointerdown',audioInit);addEventListener('touchend',audioInit)
 addEventListener('blur',keysUp);
 document.addEventListener('visibilitychange',()=>{if(!A.c)return;if(document.hidden){keysUp();save();A.c.suspend()}else A.c.resume()});
 addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
-function progressText(n){const k=ORDER[n];return n>=20?`${NAMES[k]} · DEMO 2 · ${String(n-19).padStart(2,'0')} / 11`:`${NAMES[k]} · ${String(n+1).padStart(2,'0')} / 20`}
+function progressText(n){const k=ORDER[n];return n>=31?`${NAMES[k]} · DEMO 3 · ${String(n-30).padStart(2,'0')} / 10`:n>=20?`${NAMES[k]} · DEMO 2 · ${String(n-19).padStart(2,'0')} / 11`:`${NAMES[k]} · ${String(n+1).padStart(2,'0')} / 20`}
 function begin(data,demo2){if(started)return;audioInit();$('intro').style.display='none';$('choice').style.display='none';started=true;
  if(data){flags=data.flags||{};inv=data.inv||[];records=data.records||[];battery=data.battery??100;
   const n=data.room||0;if(n>=20&&!flags.d2){flags.d2=true;setRoom(20,false);play('d2open',()=>say('enterD2a'));return}
-  setRoom(n,false);if(data.x){player.x=Math.max(12,Math.min(468,data.x));camX=player.x-120}if(data.obj)objective(data.obj[0].replace('OBJETIVO: ',''),data.obj[1]);if(flags.endD2)endDemo2()}
+  setRoom(n,false);if(data.x){player.x=Math.max(12,Math.min(468,data.x));camX=player.x-120}if(data.obj)objective(data.obj[0].replace('OBJETIVO: ',''),data.obj[1]);if(flags.endD3)endDemo3(flags.endD3);else if(flags.endD2)endDemo2()}
  else if(demo2){flags={d2:true};inv=['CARTÃO HELIX'];records=[];setRoom(20,false);play('d2open',()=>say('enterD2a'))}
  else{store.del(SAVE);flags={};record('TRANSMISSÃO DE ABERTURA','O sinal de emergência de Vesper foi interrompido há 27 anos. Hoje, um transmissor voltou a chamar pelo seu nome.');setRoom(0,false);player.x=70;play('opening',()=>say('radio'))}}
-function choice(kind){const s=store.get(SAVE),box=$('choice');if(!s){begin(null,kind==='d2');return}
+function choice(kind){let s=store.get(SAVE);const box=$('choice');if(s&&!validSave(s)){store.del(SAVE);s=null}if(!s){begin(null,kind==='d2');return}
  const n=s.room||0,demo2=kind==='d2'&&n<20;$('choiceTitle').textContent=demo2?'PULAR PARA A DEMO 2?':'O SINAL LEMBRA DE VOCÊ';
- $('choiceInfo').textContent=`Último registro: ${NAMES[ORDER[n]]} — ${n>=20?'Demo 2, sala '+(n-19):'Demo 1, sala '+(n+1)}`;
+ $('choiceInfo').textContent=`Último registro: ${NAMES[ORDER[n]]} — ${n>=31?'Demo 3, sala '+(n-30):n>=20?'Demo 2, sala '+(n-19):'Demo 1, sala '+(n+1)}`;
  const keep=$('keepBtn'),wipe=$('wipeBtn');wipe.dataset.armed='';keep.innerHTML='<b>▶ CONTINUAR DE ONDE PAREI</b><small>SESSÃO ANTERIOR RECUPERADA</small>';
  wipe.innerHTML=demo2?'<b>IR PARA A DEMO 2</b><small>SUBSTITUI O PROGRESSO DA DEMO 1</small>':'<b>↺ REINICIAR</b><small>APAGAR MEMÓRIA E ACORDAR DE NOVO</small>';
  keep.onclick=()=>begin(s);wipe.onclick=()=>{if(!wipe.dataset.armed){wipe.dataset.armed='1';wipe.innerHTML='<b>TOQUE DE NOVO PARA CONFIRMAR</b><small>ESSA SESSÃO SERÁ PERDIDA</small>';return}store.del(SAVE);begin(null,demo2)};
  box.style.display='flex'}
-$('start').onclick=()=>choice('d1');$('demo2Btn').onclick=()=>choice('d2');$('backBtn').onclick=()=>$('choice').style.display='none';
+$('start').onclick=()=>choice('d1');$('backBtn').onclick=()=>$('choice').style.display='none';
 $('toD2').onclick=()=>{const s=store.get(SAVE)||{};$('ending').style.display='none';ended=false;started=false;begin({...s,room:20,x:44,obj:null})};
 $('ending').querySelector('.ending-replay:not(#toD2)').onclick=()=>{store.del(SAVE);location.reload()};
 addEventListener('pagehide',save);setInterval(save,3000);
@@ -1046,8 +1059,8 @@ const LORE=[
 (()=>{for(const L of LORE){const ex=(roomObjects[L.k]||[]).map(o=>o.x),c=[150,300,430,560,700,820,240,630].find(x=>ex.every(e=>Math.abs(e-x)>=95))||150;L.x=c;roomObjects[L.k]=(roomObjects[L.k]||[]).concat([{id:L.id,x:c,label:L.label}]);scripts[L.id]=[['NOAH VANCE',L.say]]}})();
 const SECRET_N=()=>SECRET.filter(s=>records.some(r=>r.title===s)).length,LORE_N=()=>LORE.filter(l=>records.some(r=>r.title===l.title)).length;
 const fmtT=s=>{s=Math.floor(s||0);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function docStats(){return `NOTAS DO AMBIENTE ${LORE_N()}/${LORE.length} · DOCUMENTOS SECRETOS ${SECRET_N()}/${SECRET.length} · MORTES ${flags.deaths||0} · TEMPO ${fmtT(flags.time)}`}
-function endStats(){const s=document.querySelector('#ending .ending-story');if(!s)return;let d=$('endStats');if(!d){d=document.createElement('div');d.id='endStats';s.insertAdjacentElement('afterend',d)}d.innerHTML=`<b>RELATÓRIO DA SESSÃO</b><br>TEMPO ${fmtT(flags.time)} · MORTES ${flags.deaths||0}<br>NOTAS ${LORE_N()}/${LORE.length} · SEGREDOS ${SECRET_N()}/${SECRET.length}`}
+function docStats(){return `NOTAS DO AMBIENTE ${LORE_N()}/${LORE.length} · DOCUMENTOS SECRETOS ${SECRET_N()}/${SECRET.length} · MORTES ${flags.deaths||0} · TEMPO ${fmtT(flags.time)} · CONQUISTAS ${ACH_N()}/${ACH.length}`}
+function endStats(){const s=document.querySelector('#ending .ending-story');if(!s)return;let d=$('endStats');if(!d){d=document.createElement('div');d.id='endStats';s.insertAdjacentElement('afterend',d)}d.innerHTML=`<b>RELATÓRIO DA SESSÃO</b><br>TEMPO ${fmtT(flags.time)} · MORTES ${flags.deaths||0}<br>NOTAS ${LORE_N()}/${LORE.length} · SEGREDOS ${SECRET_N()}/${SECRET.length}<br>CONQUISTAS ${ACH_N()}/${ACH.length}`}
 function interactD4(id,first){const L=LORE.find(l=>l.id===id);if(!L)return false;record(L.title,L.body);say(id);if(first)vib(30);return true}
 const vib=p=>{try{if(!vol.calm&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 function die(){if(!dead&&!cine)vib([120,60,260]);die0()}
@@ -1057,25 +1070,25 @@ function applyCalm(){$('game').classList.toggle('calm',!!vol.calm);$('game').cla
 function hintLines(){const k=K(),H={1:'Há dois fusíveis neste setor. O papel preso ao fusível A explica a ordem do painel B-7.',3:'O terminal pede uma chave numérica montada com três números do memorando. Um deles está no abrigo do início.',4:'A válvula aceita quatro comandos. Diários e avisos do setor dizem o que NÃO fazer; deduza a ordem segura.',7:'Fique em silêncio. O painel segue regras que você viu na rua e no apartamento.',8:'A frequência vem de três citações: um relatório, uma câmara e a transmissão original.',25:'O giz perto de uma das portas é a pista. Errar a porta devolve você ao início do corredor.',28:'As raízes brilham com mais força na passagem certa. Siga o pulso.',30:'Os controles chegam atrasados. Continue andando para a direita: a pressa só piora.'},l=[];if(H[k])l.push(H[k]);if(enemy.on)l.push('Para escapar: agache (S) para andar sem ruído, não corra e entre em armários quando ouvir passos.');l.push('Use USAR em todos os objetos brilhantes. Documentos e painéis guardam as pistas dos enigmas, e o menu REGISTROS guarda tudo que você leu.');l.push('Se algum enigma travar, releia os Registros. Nenhuma resposta exige conhecimento de fora do jogo.');return l}
 function showHint(){if(!started||ended)return;paused=true;modal('DICA',hintLines().map(x=>'<p class="small">▸ '+x+'</p>').join(''))}
 /* pausa com opções extras */
-function pauseMenu(){pauseMenu0();if(!started||ended){}const ex=$('modalExtra');ex.insertAdjacentHTML('beforeend',`<button class="choice" id="easyBtn"></button><button class="choice" id="capBtn"></button><button class="choice" id="bigBtn"></button><button class="choice" id="leftBtn"></button><button class="choice" id="liteBtn"></button><button class="choice" id="calmBtn"></button>${started?'<button class="choice" id="hintBtn2">DICA DESTA SALA</button>':''}${started?`<p class="small">${docStats()}</p>`:''}`);
+function pauseMenu(){pauseMenu0();if(!started||ended){}const ex=$('modalExtra');ex.insertAdjacentHTML('beforeend',`<button class="choice" id="easyBtn"></button><button class="choice" id="capBtn"></button><button class="choice" id="bigBtn"></button><button class="choice" id="leftBtn"></button><button class="choice" id="liteBtn"></button><button class="choice" id="calmBtn"></button>${started?'<button class="choice" id="hintBtn2">DICA DESTA SALA</button>':''}<button class="choice" id="achBtn">CONQUISTAS</button><button class="choice" id="saveBtn">SAVE: EXPORTAR / IMPORTAR / APAGAR</button><button class="choice" id="credBtn">CRÉDITOS</button><button class="choice" id="devBtn">DEV MODE</button>${started?`<p class="small">${docStats()}</p>`:''}`);
  const e=()=>{$('easyBtn').textContent='DIFICULDADE: '+(vol.easy?'FÁCIL (monstros mais lentos e menos atentos)':'NORMAL');$('capBtn').textContent='LEGENDAS DE SONS: '+(vol.caps?'LIGADAS':'DESLIGADAS');$('bigBtn').textContent='TEXTO GRANDE: '+(vol.big?'LIGADO':'DESLIGADO');$('leftBtn').textContent='CONTROLES DE TOQUE INVERTIDOS: '+(vol.left?'SIM (canhoto)':'NÃO');$('liteBtn').textContent='MODO LEVE: '+(vol.lite?'LIGADO (gráficos simplificados, 30 quadros/s)':'DESLIGADO');$('calmBtn').textContent='EFEITOS REDUZIDOS: '+(vol.calm?'LIGADO (sem tremor, flashes ou vibração)':'DESLIGADO')};e();
- $('easyBtn').onclick=()=>{vol.easy=!vol.easy;saveVol();e()};$('capBtn').onclick=()=>{vol.caps=!vol.caps;saveVol();e()};$('bigBtn').onclick=()=>{vol.big=!vol.big;saveVol();applyCalm();e()};$('leftBtn').onclick=()=>{vol.left=!vol.left;saveVol();applyCalm();e()};$('liteBtn').onclick=()=>{vol.lite=!vol.lite;saveVol();applyCalm();e()};$('calmBtn').onclick=()=>{vol.calm=!vol.calm;saveVol();applyCalm();e()};if($('hintBtn2'))$('hintBtn2').onclick=()=>{closeModal();showHint()}}
+ $('easyBtn').onclick=()=>{vol.easy=!vol.easy;saveVol();e()};$('achBtn').onclick=()=>{closeModal();showAch()};$('saveBtn').onclick=()=>{closeModal();showSaveTools()};$('devBtn').onclick=()=>{closeModal();devLock()};$('credBtn').onclick=()=>{closeModal();showCredits()};$('capBtn').onclick=()=>{vol.caps=!vol.caps;saveVol();e()};$('bigBtn').onclick=()=>{vol.big=!vol.big;saveVol();applyCalm();e()};$('leftBtn').onclick=()=>{vol.left=!vol.left;saveVol();applyCalm();e()};$('liteBtn').onclick=()=>{vol.lite=!vol.lite;saveVol();applyCalm();e()};$('calmBtn').onclick=()=>{vol.calm=!vol.calm;saveVol();applyCalm();e()};if($('hintBtn2'))$('hintBtn2').onclick=()=>{closeModal();showHint()}}
 addEventListener('keydown',ev=>{if((ev.key==='h'||ev.key==='H')&&started&&!ended&&!modalOpen()&&!cine&&!dialogue&&document.activeElement.tagName!=='INPUT')showHint()});
 /* mapa com viagem rápida */
-function showMap(){if(!started||ended)return;const base=room>=20?20:0,top=room>=20?31:20,max=Math.max(room,flags.max||0),chase=enemy.on&&enemy.mode==='chase';
- const rows=ORDER.slice(base,top).map((k,i0)=>{const i=i0+base,ok=i<=max&&i!==room&&![25,28,30].includes(k)&&!(room>=26&&i<26);const nm=i<=max?NAMES[k]:'??????',tag=i===room?'[VOCÊ]':i<=max?'[VISITADO]':'[BLOQUEADO]';return ok?`<button class="choice mapgo" data-go="${i}">${String(i+1).padStart(2,'0')} ${nm}</button>`:`<div class="small">${i===room?'▸':'○'} ${String(i+1).padStart(2,'0')} ${nm} ${tag}</div>`}).join('');
+function showMap(){if(!started||ended)return;const base=room>=31?31:room>=20?20:0,top=room>=31?41:room>=20?31:20,max=Math.max(room,flags.max||0),chase=enemy.on&&enemy.mode==='chase';
+ const rows=ORDER.slice(base,top).map((k,i0)=>{const i=i0+base,ok=i<=max&&i!==room&&![25,28,30,31,36,37,38].includes(k)&&!(room>=26&&i<26);const nm=i<=max?NAMES[k]:'??????',tag=i===room?'[VOCÊ]':i<=max?'[VISITADO]':'[BLOQUEADO]';return ok?`<button class="choice mapgo" data-go="${i}">${String(i+1).padStart(2,'0')} ${nm}</button>`:`<div class="small">${i===room?'▸':'○'} ${String(i+1).padStart(2,'0')} ${nm} ${tag}</div>`}).join('');
  modal('MAPA',rows,'<p class="small">Toque em um setor visitado para voltar até ele. Impossível durante uma perseguição.</p>');
  document.querySelectorAll('#modalBody .mapgo').forEach(b=>b.onclick=()=>{if(enemy.on&&enemy.mode==='chase'){SFX.wrong();$('status').textContent='IMPOSSÍVEL // ELE ESTÁ PERSEGUINDO VOCÊ';return}const n=+b.dataset.go;closeModal();setRoom(n,false);save()})}
 /* atualização por quadro */
 let dreadEl=null,noiseEl=null,savedEl=null,beatT=0,prevMode='gone',humTarget=50;
 function d4init(){dreadEl=document.createElement('div');dreadEl.id='dread';$('game').appendChild(dreadEl);const b=document.querySelector('.battery');if(b){b.insertAdjacentHTML('beforeend','<div class="noiseRow">RUÍDO<div class="bar"><i id="noiseBar"></i></div></div>');noiseEl=$('noiseBar')}savedEl=document.createElement('div');savedEl.id='savedTag';savedEl.textContent='◈ PROGRESSO SALVO';$('game').appendChild(savedEl);applyCalm()}
 function save(){save0();if(savedEl){savedEl.classList.remove('on');void savedEl.offsetWidth;savedEl.classList.add('on')}}
-function d4update(dt){if(!dreadEl)d4init();d5update(dt);const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
+function d4update(dt){if(!dreadEl)d4init();d5update(dt);try{d8update(dt)}catch(e){}const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
  if(!blocked)flags.time=(flags.time||0)+dt;if(vol.calm)shake=0;
  if(noiseEl){noiseEl.style.width=Math.min(100,noise)+'%';noiseEl.style.background=noise>55?'#d9604c':noise>30?'#d9b44c':''}
  let p=0;if(!blocked&&enemy.on&&enemy.mode!=='gone'&&!hidden){const ad=Math.abs(player.x-enemy.x);p=Math.max(0,Math.min(1,1-ad/230));if(enemy.mode==='chase')p=Math.min(1,p+.35)}
  if(!blocked&&enemy.mode==='chase'&&prevMode!=='chase')vib([60,40,60]);prevMode=enemy.on?enemy.mode:'gone';
- dreadEl.style.opacity=(p*(.55+.45*Math.sin(t*(4+p*7)))*(vol.calm?.45:1)).toFixed(3);
+ dreadEl.style.opacity=Math.max(typeof seqD==='number'?seqD:0,p*(.55+.45*Math.sin(t*(4+p*7)))*(vol.calm?.45:1)).toFixed(3);
  if(p>.25&&A.c&&!vol.calm){beatT-=dt;if(beatT<=0){try{SFX.heart&&SFX.heart()}catch(e){}beatT=1.25-p*.8}}
  if(A.humO){const k=K();humTarget=k===3?62:k>=26?36:(k===5||k===12||k===20)?44:k===1&&!flags.power?30:50;A.humO.frequency.value+=(humTarget-A.humO.frequency.value)*Math.min(1,dt*.8)}}
 /* ambiente visual */
@@ -1086,7 +1099,7 @@ function fx4(k){if(vol.lite)return;const out=k===5||k===12||k===20;
  if(k===3||k===2){const f=Math.sin(t*23)*Math.sin(t*5.1)>.7;if(f)R(ctx,0,0,VW,VH,'rgba(150,230,210,.025)')}}
 
 /* ---------- V2.4: monstros distintos, cenas novas, acessibilidade ---------- */
-const mon=()=>[7,28].includes(K())?'diver':[18,25].includes(K())?'hollow':'mem';
+const mon=()=>[7,28].includes(K())?'diver':[18,25,31,36,37,38].includes(K())?'hollow':'mem';
 let eyeCol='230,90,70';const EYES={mem:'210,70,70',diver:'80,220,190',hollow:'235,235,205'};
 ART.eyes=p=>{dark();const k=Math.min(1,p/4),cx=240+Math.sin(p*1.3)*6,cy=128,s=3+k*7,g=14+k*22;glow(cx,cy,60+k*120,'rgba('+eyeCol+','+(.06+k*.14)+')');E(ctx,cx-g,cy,s,s*.6,'rgba('+eyeCol+','+(.4+k*.5)+')');E(ctx,cx+g,cy,s,s*.6,'rgba('+eyeCol+','+(.4+k*.5)+')');if(Math.random()<.04)R(ctx,0,0,VW,VH,'rgba(0,0,0,.65)');R(ctx,0,235,VW,35,'#000')};
 ART.surface=p=>{R(ctx,0,0,VW,VH,'#05090d');for(let i=0;i<80;i++){const x=(i*53.7+p*20)%VW,y=(i*91.3+p*260+i*7)%VH;R(ctx,x,y,1,4,'rgba(160,195,200,.3)')}R(ctx,0,200,VW,70,'#0a1216');R(ctx,330,110,110,90,'#0e1a1e');R(ctx,326,100,118,12,'#13232a');R(ctx,375,150,22,50,'#050a0c');R(ctx,350,128,18,16,'#e8d890');glow(359,136,55,'rgba(232,216,144,.25)');const x=30+p*34;R(ctx,x,166,8,24,'#02060a');E(ctx,x+4,162,4,4,'#02060a');R(ctx,x+1,190,2,10,'#02060a');R(ctx,x+5,190,2,10,'#02060a');R(ctx,0,235,VW,35,'#000')};
@@ -1102,7 +1115,7 @@ function traitSpeed(dt){const m=mon();
  if(m==='hollow'){if(stallNow>0){stallNow-=dt;return 0}stallT-=dt;if(stallT<=0){stallNow=.5;stallT=2.4+Math.random()*1.4;SFX.hollow();cap('[RESPIRAÇÃO OCA — ELE HESITOU]')}return 1.08}
  if(m==='mem'){lurchT-=dt;if(lurchT<=0){enemy.x+=enemy.dir*(vol.easy?16:28);lurchT=3.2+Math.random()*2;SFX.whisper();shake=Math.max(shake,.15);cap('[A PRESENÇA DÁ UM SALTO]')}return .92}
  return 1}
-function d5update(dt){const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
+function d5update(dt){d6update(dt);const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
  if(capEl&&capT>0){capT-=dt;if(capT<=0)capEl.classList.remove('on')}
  if(blocked||!enemy.on){if(!enemy.on)prevM2='gone';return}
  const m=mon(),side=enemy.x<player.x?'À ESQUERDA':'À DIREITA',ad=Math.abs(player.x-enemy.x);
@@ -1111,6 +1124,321 @@ function d5update(dt){const blocked=!started||ended||dialogue||modalOpen()||paus
  if(enemy.mode==='patrol'&&!hidden&&Math.random()<dt*.12)enemy.dir*=-1;
  if(enemy.mode!=='gone'&&!hidden){cueT-=dt;if(cueT<=0){if(ad<300){if(m==='diver'){SFX.knock();cap('[BATIDAS NA ÁGUA '+side+']')}else if(m==='hollow'){SFX.hollow();cap('[RESPIRAÇÃO OCA '+side+']')}else{SFX.whisper();cap('[SUSSURROS '+side+']')}}cueT=enemy.mode==='chase'?1.6:3.5+Math.random()*2}}
  prevM2=enemy.mode}
+
+/* ---------- V2.5: conquistas, save, créditos ---------- */
+const ACH=[
+ ['Acordar','Começar a sessão.',()=>started],
+ ['Luz restaurada','Restaurar a energia do setor de manutenção.',()=>flags.power],
+ ['Sessão autenticada','Descobrir a chave do terminal HELIX.',()=>flags.code],
+ ['Pressão segura','Abrir a válvula do setor inundado.',()=>flags.valve],
+ ['A estação respira','Ligar os disjuntores da estação.',()=>flags.relay],
+ ['Último sinal','Sintonizar a antena.',()=>flags.towerPower],
+ ['Fim da Demo 1','Terminar a Demo 1.',()=>flags.endD1],
+ ['Sessão descartada','Morrer pela primeira vez.',()=>(flags.deaths||0)>=1],
+ ['Teimoso','Morrer cinco vezes.',()=>(flags.deaths||0)>=5],
+ ['Esconderijo','Se esconder três vezes.',()=>(flags.hides||0)>=3],
+ ['Olhar atento','Encontrar 6 notas do ambiente.',()=>LORE_N()>=6],
+ ['Arquivista','Encontrar as 12 notas do ambiente.',()=>LORE_N()>=LORE.length],
+ ['Segredos de ORPHEUS','Reunir os 4 documentos secretos.',()=>SECRET_N()>=SECRET.length],
+ ['Fundo do oceano','Terminar a Demo 2.',()=>flags.endD2||flags.d2done],['Palavra de Elena','Abrir o terminal da Câmara Branca.',()=>flags.elenaRec],['A decisão','Tomar a decisão final da Demo 3.',()=>flags.d3end]
+];
+const ACH_N=()=>ACH.filter(a=>(flags.ach||{})[a[0]]).length;
+let wasHid=false,achT=0,toastEl=null;
+function toast(t){if(!toastEl){toastEl=document.createElement('div');toastEl.id='toast';$('game').appendChild(toastEl)}toastEl.innerHTML='<small>CONQUISTA</small><br>'+t;toastEl.classList.remove('on');void toastEl.offsetWidth;toastEl.classList.add('on');try{achSound()}catch(e){}}
+const achSound=()=>[784,988,1319,1568].forEach((f,i)=>later(i*.09,at=>tone(f,.5,{at,type:'sine',g:.07,echo:true})));
+function d6update(dt){if(!started)return;if(hidden&&!wasHid)flags.hides=(flags.hides||0)+1;wasHid=hidden;achT-=dt;if(achT>0)return;achT=1;flags.ach=flags.ach||{};for(const a of ACH){if(!flags.ach[a[0]]&&a[2]()){flags.ach[a[0]]=1;toast(a[0]);break}}}
+function showAch(){modal('CONQUISTAS',ACH.map(a=>{const ok=(flags.ach||{})[a[0]];return `<div class="small">${ok?'◆':'◇'} <b>${a[0]}</b> — ${ok||!/Reunir|Encontrar as/.test(a[1])?a[1]:a[1]}</div>`}).join(''),`<p class="small">${ACH_N()} / ${ACH.length}</p>`)}
+function devGo(n){closeModal();if(started){save();started=false}ended=false;$('ending').style.display='none';const s=store.get(SAVE);if(n>=31){startD3();return}begin(s&&validSave(s)?{...s,flags:{...s.flags,endD2:false,d2done:!!(s.flags.endD2||s.flags.d2done)},room:n,x:44,obj:null}:null,n>=20)}
+function devLock(){paused=true;modal('DEV MODE','<p class="small">Acesso restrito. Digite a senha.</p>','<form id="devForm" style="display:grid;gap:10px;margin-top:10px"><input id="devPass" type="password" inputmode="numeric" autocomplete="off" style="background:#050b0e;color:#cfe0da;border:1px solid #8bc5c955;padding:10px;font:16px monospace;letter-spacing:.3em"><button class="choice" type="submit">ENTRAR</button><p class="small" id="devMsg"></p></form>');
+ if(!matchMedia('(pointer:coarse)').matches)$('devPass').focus();
+ $('devForm').onsubmit=e=>{e.preventDefault();if(hash($('devPass').value.trim())===1109999801){showDev()}else{SFX.wrong();$('devMsg').textContent='Senha incorreta.';$('devPass').value=''}}}
+function showDev(){paused=true;modal('DEV MODE','<p class="small">Ferramenta de desenvolvimento: pula entre as demos. O progresso salvo é mantido.</p>','<button class="choice" id="dev1">IR PARA O INÍCIO DA DEMO 1</button><button class="choice" id="dev2">IR PARA O INÍCIO DA DEMO 2</button><button class="choice" id="dev3">IR PARA O INÍCIO DA DEMO 3</button>');$('dev1').onclick=()=>devGo(0);$('dev2').onclick=()=>devGo(20);$('dev3').onclick=()=>devGo(31)}
+function showCredits(){modal('CRÉDITOS','<p class="small"><b>HELIUM-278B — THE LAST SIGNAL</b></p><p class="small">Criado por Vini.</p><p class="small">Jogo feito em código: arte em pixel, música e sons gerados em HTML, CSS e JavaScript.</p><p class="small">Obrigado por jogar.</p>')}
+const encSave=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function decSave(t){try{const o=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));return validSave(o)?o:null}catch(e){return null}}
+const validSave=s=>s&&typeof s==='object'&&Number.isInteger(s.room)&&s.room>=0&&s.room<ORDER.length&&s.flags&&typeof s.flags==='object';
+function showSaveTools(){const cur=store.get(SAVE);modal('SAVE',`<p class="small">Copie o código para guardar seu progresso ou levar para outro aparelho. Para restaurar, cole um código e toque em IMPORTAR.</p><textarea id="saveTxt" rows="5" style="width:100%;background:#050b0e;color:#cfe0da;border:1px solid #8bc5c955;font:11px monospace;padding:6px" spellcheck="false">${cur?encSave(cur):''}</textarea><p class="small" id="saveMsg"></p>`,'<button class="choice" id="copySave">COPIAR CÓDIGO</button><button class="choice" id="loadSave">IMPORTAR O CÓDIGO ACIMA</button><button class="choice" id="delSave">APAGAR SAVE</button>');
+ $('copySave').onclick=()=>{const t=$('saveTxt');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(e2){}}$('saveMsg').textContent='Código copiado (ou selecionado para copiar).'};
+ $('loadSave').onclick=()=>{const o=decSave($('saveTxt').value);if(!o){$('saveMsg').textContent='Código inválido.';return}started=false;store.set(SAVE,o);location.reload()};
+ $('delSave').onclick=()=>{const b=$('delSave');if(!b.dataset.a){b.dataset.a=1;b.textContent='TOQUE DE NOVO PARA CONFIRMAR';return}started=false;store.del(SAVE);location.reload()}}
+
+/* ====== DEMO 3 · CAPÍTULO 6 — THE LAST SIGNAL (parte 1: salas 31–35) ====== */
+ORDER.push(31,36,37,38,39,40,32,33,34,35);
+Object.assign(NAMES,{31:'NÚCLEO · A GARGANTA',32:'GALERIA DOS MONITORES',33:'A CÂMARA BRANCA',34:'ARQUIVO PESSOAL DE CROSS',35:'O TERMINAL DA DECISÃO'});
+Object.assign(OBJS,{31:['ENTRE NO NÚCLEO','Não existe mais oceano aqui. Só uma garganta de luz.'],32:['ATRAVESSE A GALERIA','Todos os monitores mostram você. THE MEMORY caminha entre eles.'],33:['ENCONTRE O TERMINAL DE ELENA','A senha é a última palavra dela.'],34:['LEIA O ÚLTIMO RELATÓRIO DE CROSS','Ele entendeu algo antes de desaparecer.'],35:['DECIDA O DESTINO DA CONEXÃO','Cortar ou restaurar. Os dois têm preço.']});
+Object.assign(ENTER,{31:'enterC1',32:'enterC2',33:'enterC3',34:'enterC4',35:'enterC5'});
+add(31,[O('next',945,'CORRER PARA A PORTA')]);
+add(32,[O('monA',170,'MONITOR · NOAH 03'),O('monB',330,'MONITOR · NOAH 11'),O('hale',500,'BILHETE DE VICTOR HALE'),O('closet',680,'ARMÁRIO'),O('next',945,'PORTA DA CÂMARA BRANCA')]);
+add(33,[O('whiteChair',260,'CADEIRA VAZIA'),O('whiteCup',400,'COPO COM ÁGUA'),O('elenaTerm',590,'TERMINAL DE ELENA'),O('next',945,'PORTA DO ARQUIVO')]);
+add(34,[O('rossLog',210,'GRAVAÇÃO DE AMELIA ROSS'),O('crossPhoto',400,'FOTO DA EQUIPE'),O('crossLog',600,'ÚLTIMO RELATÓRIO DE CROSS'),O('next',945,'PORTA DO TERMINAL')]);
+add(35,[O('decisionTerm',480,'TERMINAL DE DECISÃO')]);
+Object.assign(LAMPS,{31:[[100,44],[250,44],[400,44]],32:[[90,44],[250,44],[410,44]],33:[[80,44],[200,44],[320,44],[440,44]],34:[[110,44],[300,44],[430,44]],35:[[240,44]]});
+function bgD4(k,c){
+ seed=k*17;
+ if(k===33){R(c,0,0,VW,FLOOR,'#cfd6d2');for(let x=0;x<VW;x+=60)R(c,x,0,1,FLOOR,'#b9c1bd');R(c,0,0,VW,26,'#aeb7b3');floor(c,'#a3acaa');R(c,0,FLOOR,VW,3,'#8c9694');
+  R(c,238,150,40,5,'#6a6f6e');R(c,238,118,5,88,'#6a6f6e');R(c,273,154,5,52,'#6a6f6e');R(c,208,172,26,4,'#8a8f8e');
+  R(c,380,166,26,20,'#e8f0ee');R(c,383,170,20,12,'#8fb7c4');R(c,300,100,80,6,'#9aa3a0');
+  R(c,540,120,70,86,'#3a4547');screen(c,550,130,50,34,'#8fe8d4');R(c,560,172,30,6,'#5a6668');R(c,462,70,16,16,'#e8f0ee');door(c,472,'#7e8886');return}
+ wall(c,{31:'#0d1c20',32:'#111a20',34:'#16181c',35:'#0b1417'}[k],'#08121a');floor(c,{31:'#0a1417',32:'#12181c',34:'#141413',35:'#0b1417'}[k]);R(c,0,0,VW,30,'#060c10');
+ if(k===31){for(let i=0;i<46;i++){const x=rnd()*VW,y=34+rnd()*150;L(c,x,y,x+(rnd()-.5)*50,y+(rnd()-.5)*50,1,'rgba(70,220,190,'+(.1+rnd()*.25)+')')}
+  for(let x=20;x<VW;x+=70){E(c,x,FLOOR-2,22,4,'rgba(70,220,190,.12)')}
+  R(c,220,100,60,30,'#0a2226');R(c,224,104,52,22,'#1f6a60');R(c,236,110,28,3,'#bff7e8');R(c,236,117,20,3,'#7fd8c4');
+  R(c,680,170,70,10,'#2b3a3c');R(c,684,178,4,28,'#2b3a3c');R(c,742,178,4,28,'#2b3a3c');R(c,690,164,34,8,'#46555a');door(c,472,'#14423c')}
+ if(k===32){for(let i=0;i<14;i++){const x=24+(i%7)*66,y=44+((i/7)|0)*54;screen(c,x,y,52,36,i%5===2?'#9fe8d0':'#3a8c84');figure2(c,x+26,y+34,i)}
+  cabinet(c,659,150,42,58,'#3a4a50');door(c,472,'#2a3a3e');papers(c,8)}
+ if(k===34){for(const x of [30,92,154]){cabinet(c,x,110,52,98,'#2e3a3e');for(let y=118;y<200;y+=18)R(c,x+4,y,44,12,'#1c2528')}
+  R(c,560,168,120,8,'#3e3a32');R(c,570,176,6,32,'#3e3a32');R(c,664,176,6,32,'#3e3a32');R(c,590,150,28,18,'#cfd6c8');screen(c,630,140,30,22,'#5fb8a8');
+  R(c,340,70,60,44,'#2a2a2c');R(c,344,74,52,36,'#8a8f88');for(let i=0;i<5;i++)E(c,352+i*9,92,3,3,'#2a2a2c');papers(c,12);door(c,472,'#2a3236')}
+ if(k===35){R(c,0,0,VW,FLOOR,'#07121a');for(let i=0;i<5;i++)E(c,240,110,60+i*40,40+i*24,'rgba(70,220,190,'+(.03+i*.01)+')');
+  R(c,170,90,140,100,'#15272c');screen(c,182,100,116,56,'#5fe0c8');R(c,198,166,38,16,'#c05a48');R(c,244,166,38,16,'#6ac8a8');for(let i=0;i<30;i++)R(c,rnd()*VW,40+rnd()*150,2,2,'rgba(120,240,220,.4)')}
+}
+function figure2(c,x,y,i){const col=i%3===0?'#02060a':'#0b2a30';E(c,x,y-20,4,5,col);R(c,x-5,y-15,10,15,col);if(i%4===1)R(c,x-2,y-22,1,1,'#e8fff4')}
+const _bgD3=bgD3;bgD3=function(k,c){if(k>=31){bgD4(k,c);return}_bgD3(k,c)};
+Object.assign(scripts,{
+enterC1:[['NOAH VANCE','Não há mais água. Há uma garganta de luz que respira comigo.'],['NOAH VANCE','Se Elena está em algum lugar, é aqui dentro.']],
+enterC2:[['NOAH VANCE','Monitores. Dezenas. Todos mostram o mesmo rosto.'],['NOAH VANCE','O meu.']],
+enterC3:[['NOAH VANCE','Uma sala branca. Branca demais. Como se alguém tivesse apagado tudo o que existia aqui.']],
+enterC4:[['NOAH VANCE','O arquivo pessoal de Cross. Papéis dobrados com cuidado, o que sobrou de uma pessoa.']],
+enterC5:[['NOAH VANCE','Um único terminal. Dois botões. E a sensação de que tudo isso foi arrumado para mim.']],
+coreSign:[['PLACA','“NÚCLEO DE MEMÓRIA — ACESSO SOMENTE A PESSOAL AUTORIZADO.” Embaixo, riscado à mão: “Ele já sabe que você veio.”']],
+coreWall:[['NOAH VANCE','A parede sussurra no ritmo da minha respiração. Quando eu paro, ela também para.'],['PAREDE','…não pare…']],
+coreCot:[['NOAH VANCE','Uma maca com as tiras abertas. O lençol ainda tem a forma de alguém.']],
+monA:[['NOAH VANCE','Noah 03. Está sentado no abrigo, olhando para um rádio. Eu reconheço essa tarde.']],
+monB:[['NOAH VANCE','Noah 11. Está chorando em um corredor molhado. Eu não lembro dessa tarde.']],
+hale:[['BILHETE · VICTOR HALE','“Tentei apagar os arquivos do núcleo. Eles voltaram sozinhos, com a minha assinatura. Se você está lendo isto, não aperte nada que pareça ser a solução.”']],
+whiteChair:[['NOAH VANCE','Uma cadeira de frente para o terminal. A madeira está quente. Alguém acabou de levantar.']],
+whiteCup:[['NOAH VANCE','Um copo de água. Parado. Sem uma única onda.']],
+elenaLocked:[['SISTEMA','TERMINAL BLOQUEADO. Digite a senha para abrir a gravação.']],
+rossLog:[['AMELIA ROSS · GRAVAÇÃO','“Fui eu quem viu a primeira anomalia. Os sensores não registraram um objeto. Registraram uma atenção. Durante dois dias, ela olhou de volta.”']],
+crossPhoto:[['NOAH VANCE','A equipe inteira, sorrindo. Eu conto as pessoas. Uma a mais do que deveria.']],
+crossLocked:[['NOAH VANCE','O arquivo de Cross é trancado por voz. Eu preciso primeiro ouvir o que Elena deixou.']],
+doorLocked:[['NOAH VANCE','Ainda não. Falta alguma coisa nesta sala.']]
+});
+Object.assign(PUZZLES,{
+ elenaTerm:{title:'TERMINAL DE ELENA',canon:v=>plain(v).replace(/[^a-z]/g,''),h:2949045476,flag:'elenaTerm',text:'A tela mostra uma única linha:<br><br><b>QUAL FOI A ÚLTIMA PALAVRA DE ELENA?</b>',hints:['Ela escreveu uma palavra em letras de giz, na parede do quarto dela.','Era um código: cada letra andava para a frente no alfabeto. Você já o desfez uma vez.','A palavra tem sete letras e nomeia o que ficou esperando você sentado.']}
+});
+function solvedD7(){SFX.sting();flags.elenaRec=true;objective('OUÇA ELENA','A gravação começou a tocar.');play('elenaFinal',()=>{say('rossAfter');objective('SIGA PARA O ARQUIVO DE CROSS','A porta do fundo foi liberada.');save()})}
+scripts.rossAfter=[['NOAH VANCE','Ela está com medo. Eu nunca a vi com medo.'],['NOAH VANCE','Preciso entender o que Cross descobriu.']];
+function interactD7(id,first){
+ const k=K();if(k<31)return false;
+ const doc=(title,text)=>{record(title,text);say(id)};
+ switch(id){
+ case 'next':{const g={31:true,32:true,33:flags.elenaRec,34:flags.doc07}[k];if(g){go(room+1)}else{SFX.lock();say(k===33?'doorLocked':'doorLocked')}break}
+ case 'coreSign':doc('PLACA DE ACESSO',scripts.coreSign[0][1]);break;
+ case 'coreWall':case 'coreCot':case 'monA':case 'monB':case 'whiteChair':case 'whiteCup':case 'crossPhoto':say(id);break;
+ case 'hale':doc('BILHETE · VICTOR HALE',scripts.hale[0][1]);break;
+ case 'elenaTerm':if(flags.elenaTerm){SFX.radio();say('rossAfter')}else openPuzzle('elenaTerm');break;
+ case 'rossLog':doc('GRAVAÇÃO · AMELIA ROSS',scripts.rossLog[0][1]);break;
+ case 'crossLog':if(!flags.elenaRec){say('crossLocked');SFX.lock();break}
+  record('DOCUMENTO 07 · ÚLTIMO RELATÓRIO DE CROSS','ADRIAN CROSS — PERSONAL LOG. “Eu passei anos tentando entender o que encontramos. Agora entendo por que ele consegue reproduzir as pessoas. Não está copiando apenas nossas memórias. Está tentando entender por que queremos continuar existindo. Noah acredita que está procurando a irmã. Mas talvez a entidade esteja procurando algo através dele. Não sei se isso é uma tentativa de comunicação. Ou de reprodução.”');
+  dialogue=[['ADRIAN CROSS','“Eu passei anos tentando entender o que encontramos. Agora entendo por que ele consegue reproduzir as pessoas.”'],['ADRIAN CROSS','“Não está copiando apenas nossas memórias. Está tentando entender por que queremos continuar existindo.”'],['ADRIAN CROSS','“Noah acredita que está procurando a irmã. Mas talvez a entidade esteja procurando algo através dele.”'],['ADRIAN CROSS','“Não sei se isso é uma tentativa de comunicação. Ou de reprodução.”']];di=0;showLine();
+  if(!flags.doc07){flags.doc07=true;objective('VÁ AO TERMINAL','A última porta se abriu.')}break;
+ case 'decisionTerm':decisionMenu();break;
+ default:return false}
+ return true;
+}
+function decisionMenu(){paused=true;modal('TERMINAL DE DECISÃO','<p class="small">O terminal apresenta duas opções. Não há como desfazer.</p>','<button class="choice" id="optA">A · SEVER CONNECTION</button><button class="choice" id="optB">B · RESTORE CONNECTION</button><button class="choice" id="optC">VOLTAR</button>');
+ $('optA').onclick=()=>{closeModal();play('sever',()=>endDemo3('A'))};$('optB').onclick=()=>{closeModal();play('restore',()=>endDemo3('B'))};$('optC').onclick=()=>closeModal()}
+function endDemo3(c){if(ended)return;flags.endD3=c;flags.d3end=true;save();ended=true;const e=$('ending');
+ e.querySelector('.ending-title').innerHTML='THE LAST<br>SIGNAL';
+ e.querySelector('.ending-quote').innerHTML=c==='A'?'“Você não precisava<br><strong>me abandonar novamente.</strong>”':'“Obrigado<br><strong>por nos encontrar.</strong>”';
+ e.querySelector('.ending-story').textContent=c==='A'?'Você cortou a conexão. As luzes apagaram e as vozes se calaram. Mas em algum lugar, ORPHEUS-01 continua transmitindo.':'Você restaurou a conexão. Todos os monitores mostram uma cidade intacta, e algo do outro lado agradece. ORPHEUS-01 continua transmitindo.';
+ e.querySelector('.demo-stamp b').textContent='DEMO 03 · PARTE 1 FINALIZADA';e.querySelector('.demo-stamp small').textContent='CAPÍTULO 06 // 5 SALAS';
+ e.querySelector('.ending-thanks strong').textContent='O MISTÉRIO DE ORPHEUS-01 CONTINUA';$('toD2').style.display='none';e.style.display='flex';endStats()}
+function startD3(){const s=store.get(SAVE)||{};ended=false;started=false;$('ending').style.display='none';const f={...(s.flags||{}),endD2:false,endD3:false,d3end:false,d2:true,d2done:true,seqDone:false,seq1:false,seq2:false,seq3:false,mirrors:false,tapes:false,elenaTerm:false,elenaRec:false,doc07:false,cut_31:false,in_31:false,in_36:false,in_37:false,in_38:false,in_39:false,in_40:false};begin({...s,flags:f,room:31,x:44,obj:null});if(!f.cut_31){f.cut_31=true;play('toCore',()=>{f.in_31=true;say('enterC1');save()})}else say('enterC1')}
+const _endDemo2=endDemo2;endDemo2=function(){if(ended)return;_endDemo2();const b=$('toD2');b.style.display='';b.textContent='▶  CONTINUAR PARA A DEMO 3';b.onclick=startD3;$('ending').querySelector('.ending-thanks strong').textContent='A DEMO 3 JÁ ESTÁ DISPONÍVEL'};
+Object.assign(ART,{
+ core:p=>{dark();glow(240,135,260,'rgba(70,220,200,.22)');ctx.strokeStyle='rgba(120,240,220,.28)';ctx.lineWidth=1;for(let i=0;i<9;i++){ctx.beginPath();ctx.ellipse(240,135,30+i*28+(p*26)%28,18+i*16+(p*15)%16,0,0,7);ctx.stroke()}R(ctx,0,225,VW,45,'#03080a');figure(150+p*6,232,1.2,'#02060a')},
+ whiteRoom:p=>{R(ctx,0,0,VW,VH,'#dfe5e1');R(ctx,0,196,VW,74,'#b6bdb9');R(ctx,208,150,70,5,'#6a6f6e');R(ctx,208,150,5,56,'#6a6f6e');R(ctx,273,154,5,52,'#6a6f6e');figure(240,206,1.6,'#2a2f33');R(ctx,233,156,14,5,'#2a2f33');for(let i=0;i<16;i++)R(ctx,0,(i*37+p*90)%270,VW,1,'rgba(40,60,60,.14)');R(ctx,0,0,VW,28,'#000');R(ctx,0,242,VW,28,'#000')},
+ sever:p=>{dark();glow(300,150,160,'rgba(180,200,210,'+(.05+Math.max(0,Math.sin(p*2))*.06)+')');R(ctx,0,224,VW,46,'#05090b');figure(300,232,1.5,'#0a1014');if(p>3){R(ctx,296,196,2,2,'#e8fff4');R(ctx,303,196,2,2,'#e8fff4')}figure(120,232,1.4,'#04070a')},
+ monitors:p=>{R(ctx,0,0,VW,VH,'#05090d');for(let i=0;i<12;i++){const x=24+(i%4)*112,y=30+((i/4)|0)*72;R(ctx,x-3,y-3,98,62,'#2a3a3e');R(ctx,x,y,92,56,'#bfe8f0');for(let j=0;j<7;j++)R(ctx,x+4+j*12,y+56-8-(j*13)%34,9,8+(j*13)%34,'#2f5a6a');for(let j=0;j<5;j++)R(ctx,x+10+j*16,y+30+(j%2)*8,3,3,'#f0e090')}glow(240,135,240,'rgba(190,235,240,'+(.1+Math.sin(p*2)*.03)+')');R(ctx,0,238,VW,32,'#000')}
+});
+Object.assign(CUTS,{
+ toCore:[['black',3,'','DEMO 3\nCAPÍTULO 06 — THE LAST SIGNAL',['sting']],['core',6,'NOAH','Não existe mais oceano aqui. Só uma garganta de luz que respira.',['hollow','machine']],['core',5,'THE MEMORY','Noah. Você chegou.',['whisper']]],
+ elenaFinal:[['whiteRoom',5,'ELENA (gravação)','Noah, se você chegou até aqui, provavelmente encontrou Cross.',['static']],['whiteRoom',4,'NOAH','Elena, onde você está?'],['whiteRoom',4,'ELENA (gravação)','Eu não sei mais.'],['whiteRoom',3,'NOAH','Você está viva?'],['whiteRoom',5,'ELENA (gravação)','Eu lembro de estar viva.',['breathe']],['whiteRoom',4,'NOAH','Isso não responde minha pergunta.'],['whiteRoom',3,'ELENA (gravação)','Eu sei.'],['whiteRoom',5,'ELENA (gravação)','Eu tenho medo de descobrir.',['sting']],['black',4,'','A GRAVAÇÃO TERMINA.',['static']]],
+ sever:[['black',5,'','As luzes da instalação apagam. As vozes desaparecem. Por alguns segundos, tudo fica completamente silencioso.',['machine']],['sever',6,'ELENA','Você não precisava me abandonar novamente.',['whisper','sting']],['black',5,'','ORPHEUS-01 CONTINUA TRANSMITINDO.',['radio']]],
+ restore:[['monitors',5,'','Todos os monitores mostram a mesma imagem: uma cidade desconhecida, iluminada e aparentemente intacta.',['machine']],['monitors',6,'VOZ','Obrigado por nos encontrar.',['chime']],['black',5,'','ORPHEUS-01 CONTINUA TRANSMITINDO.',['radio']]]
+});
+
+/* ====== DEMO 3 · PERSEGUIÇÃO, CÂMARAS SELADAS, SANGUE E SALAS DE ENIGMA ====== */
+Object.assign(NAMES,{36:'CÂMARA SELADA I',37:'CÂMARA SELADA II',38:'CÂMARA SELADA III',39:'SALA DOS ESPELHOS',40:'SALA DAS GRAVAÇÕES'});
+Object.assign(OBJS,{36:['RESOLVA O PAINEL','A porta atrás de você não vai aguentar.'],37:['RESOLVA O PAINEL','Ele está batendo de novo.'],38:['RESOLVA O PAINEL','Há algo estranho na parede.'],39:['DESCUBRA A COMBINAÇÃO','Os espelhos não mostram as coisas como elas são.'],40:['ORDENE AS FITAS','Quem gravou isto sabia a hora de cada coisa.']});
+Object.assign(ENTER,{36:'enterS1',37:'enterS2',38:'enterS3',39:'enterMir',40:'enterTape'});
+add(36,[O('sealPanel1',600,'PAINEL DE TRAVA'),O('next',945,'SAÍDA')]);
+add(37,[O('sealPanel2',600,'PAINEL DE TRAVA'),O('next',945,'SAÍDA')]);
+add(38,[O('bodyBadge',130,'CRACHÁ NO CORPO'),O('sealPanel3',560,'PAINEL DE TRAVA'),O('stakeMech',860,'MECANISMO DA PAREDE'),O('next',945,'SAÍDA')]);
+add(39,[O('mirA',200,'ESPELHO I'),O('mirB',390,'ESPELHO II'),O('mirC',570,'ESPELHO III'),O('mirBox',770,'CAIXA DE COMBINAÇÃO'),O('next',945,'PORTA DAS FITAS')]);
+add(40,[O('tapeA',210,'FITA A'),O('tapeB',380,'FITA B'),O('tapeC',550,'FITA C'),O('tapeDeck',740,'TOCA-FITAS'),O('next',945,'PORTA DA GALERIA')]);
+Object.assign(LAMPS,{36:[[120,44],[300,44]],37:[[120,44],[300,44]],38:[[120,44],[300,44],[420,44]],39:[[90,44],[240,44],[400,44]],40:[[100,44],[260,44],[420,44]]});
+/* ---- som ---- */
+Object.assign(SFX,{
+ bang:()=>{tone(54,.4,{to:28,g:.6});hiss(.2,{f:900,to:180,g:.4,type:'lowpass'});later(.02,at=>tone(130,.1,{at,type:'square',g:.12}))},
+ crack:()=>{hiss(.4,{f:2600,to:500,g:.35,type:'highpass'});tone(170,.12,{type:'square',g:.16});later(.1,at=>tone(70,.3,{at,to:35,g:.4}))},
+ wet:()=>{hiss(.16,{f:520,to:180,g:.3,type:'lowpass'});tone(150,.09,{to:55,g:.12})},
+ stake:()=>{hiss(.14,{f:3200,to:500,g:.4,type:'highpass'});later(.1,at=>{tone(64,.5,{at,to:26,g:.6});hiss(.45,{f:700,to:140,g:.5,type:'lowpass',at})});later(.18,at=>tone(900,.06,{at,type:'square',g:.1}))}
+});
+const _stepSfx=SFX.step;SFX.step=function(){if(bloodyT>0)SFX.wet();else _stepSfx.apply(this,arguments)};
+/* ---- puzzles ---- */
+const digs=v=>plain(v).replace(/[^0-9]/g,''),lets=v=>plain(v).replace(/[^a-z]/g,'');
+const big=s=>'<b style="font-size:22px;letter-spacing:.3em">'+s+'</b>';
+Object.assign(PUZZLES,{
+ seq1:{title:'PAINEL DE TRAVA',canon:digs,h:4180585028,flag:'seq1',text:'Luzes acesas em fila:<br><br>'+big('2 · 6 · 18 · 54 · ?')+'<br><br>A trava pede o próximo número.',hints:['Cada número é o anterior multiplicado pelo mesmo fator.','Descubra por quanto 2 vira 6.','54 vezes 3.']},
+ seq2:{title:'PAINEL DE TRAVA',canon:lets,h:2321272478,flag:'seq2',text:'O painel pede o nome de quem você procura, escrito ao contrário:<br><br>'+big('ELENA'),hints:['Leia as letras de trás para a frente.','A última letra vem primeiro.','A, N, E, L, E.']},
+ seq3:{title:'PAINEL DE TRAVA',canon:digs,h:518729469,flag:'seq3',text:'Luzes acesas em fila:<br><br>'+big('1 · 1 · 2 · 3 · 5 · 8 · ?')+'<br><br>A trava pede o próximo número.',hints:['Cada número é a soma dos dois anteriores.','5 mais 8.','Tem dois algarismos e começa com 1.']},
+ mirrors:{title:'CAIXA DE COMBINAÇÃO',canon:digs,h:3292323268,flag:'mirrors',text:'O visor mostra quatro algarismos:<br><br>'+big('1 · 3 · 7 · 4')+'<br><br>A caixa quer a combinação que o espelho enxergaria.',hints:['Leia os espelhos desta sala.','O espelho inverte a ordem da esquerda para a direita.','Leia os algarismos de trás para a frente.']},
+ tapes:{title:'TOCA-FITAS',canon:lets,h:1740072317,flag:'tapes',text:'Reproduzir as fitas em ordem cronológica.<br><br>Digite as três letras, da mais antiga para a mais recente.',hints:['Cada fita tem um horário de gravação escrito.','Compare os horários: a mais antiga é a que foi gravada primeiro.','Ordene do menor horário para o maior.']}
+});
+Object.assign(scripts,{
+enterS1:[['NOAH VANCE','A porta! Ele vai arrombar isso!']],
+enterS2:[['NOAH VANCE','De novo. Outra porta. Outro painel.']],
+enterS3:[['NOAH VANCE','Última sala. Há marcas de ferramenta na parede ao lado.']],
+enterMir:[['NOAH VANCE','Nenhum barulho. Nem as batidas. Só o meu reflexo… que não se mexe comigo.']],
+enterTape:[['NOAH VANCE','Fitas. Alguém gravou tudo isto em ordem. E embaralhou de propósito.']],
+bodyBadge:[['CRACHÁ','“HELIX — ENG. — SETOR NÚCLEO.” O nome está manchado. Ainda está quente.']],
+stakeMech:[['NOAH VANCE','Uma armadilha de mola, rearmada à mão. Alguém preparou isto para essa coisa. Alguém que sabia que ela viria.']],
+stakeAfter:[['NOAH VANCE','…'],['NOAH VANCE','Eu não vou pisar nisso. Eu não vou pisar nisso.']],
+bloodWarn:[['NOAH VANCE','O sangue. Está nos meus pés. Vai deixar rastro.']],
+mirA:[['ESPELHO I','Na superfície, uma frase em giz: “O ESPELHO NÃO MENTE. SÓ INVERTE.”']],
+mirB:[['ESPELHO II','Riscado no vidro: “QUATRO NÚMEROS. LEIA DA DIREITA PARA A ESQUERDA.”']],
+mirC:[['NOAH VANCE','O meu reflexo sorri meio segundo antes de mim. Eu desvio os olhos.']],
+mirBox:[['SISTEMA','CAIXA TRANCADA. Digite a combinação.']],
+tapeA:[['FITA A','Etiqueta: “GRAVADA ÀS 04:12 — ELENA, SALA BRANCA.” A voz repete o próprio nome sem parar.']],
+tapeB:[['FITA B','Etiqueta: “GRAVADA ÀS 03:58 — CROSS, ARQUIVO.” Só respiração e papel.']],
+tapeC:[['FITA C','Etiqueta: “GRAVADA ÀS 04:30 — SEM AUTOR.” Alguém ri baixinho no fim.']],
+tapeDeck:[['SISTEMA','TOCA-FITAS TRAVADO. Informe a ordem das fitas.']],
+sealLock1:[['SISTEMA','TRAVA SOLTA. CORRA!']],
+bodyNote:[['NOAH VANCE','Ele não se mexe mais. Mas o corpo ainda parece estar ouvindo.']]
+});
+/* ---- estado da sequência ---- */
+let seq={on:false,k:0,t:30,thud:1,hit:0,broken:false},seqChase=false,seqD=0,pendingChase=false,chaseDelay=0,bloodyT=0,killT=undefined,lastPrintX=0,stepN=0,doorTimerEl=null,flick=0;
+const prints={};
+const puzzleOpen=()=>{const m=$('modal');return m&&m.classList.contains('show')&&!!$('writtenPuzzleAnswer')};
+const SEALED=[36,37,38];
+function d7enter(n){try{const k=ORDER[n];seq.on=false;seqChase=false;seqD=0;showDoorTimer(false);
+ if(k===31&&!flags.seqDone){delete flags.seq1;delete flags.seq2;delete flags.seq3;pendingChase=true;chaseDelay=1.2}
+ else pendingChase=false;
+ if(SEALED.includes(k)&&!flags.seqDone&&!flags['seq'+(k-35)])startSealed(k)}catch(e){}}
+function startChase(){pendingChase=false;if(QA)return;enemy.on=true;enemy.mode='chase';enemy.x=-86;enemy.dir=1;enemy.timer=0;seqChase=true;scare=1;SFX.hollow();SFX.heart();cap('[ELE ESTÁ ATRÁS DE VOCÊ — CORRA]');$('status').textContent='CORRA // NÃO OLHE PARA TRÁS';objective('CORRA','Não pare. A porta está à direita.')}
+function startSealed(k){seq={on:true,k,t:30,thud:1.1,hit:0,broken:false};setTimeout(()=>{if(seq.on&&seq.k===k){SFX.bang();shake=vol.calm?0:.6;seq.hit=1;vib([60,40,60])}},350);cap('[A PORTA SE FECHA ATRÁS DE VOCÊ]');showDoorTimer(true)}
+function showDoorTimer(on){if(!doorTimerEl){doorTimerEl=document.createElement('div');doorTimerEl.id='doorTimer';document.body.appendChild(doorTimerEl)}doorTimerEl.style.display=on?'block':'none'}
+function thud(){SFX.bang();const st=seqStage();shake=vol.calm?0:Math.max(shake,.22+.1*st);seq.hit=1;flick=1;vib(st>1?[50,30,80]:[40]);if(st>=1&&Math.random()<.35)SFX.hollow();if(st>=2&&Math.random()<.5)SFX.crack();cap('[BATIDAS NA PORTA]')}
+const seqStage=()=>seq.t>20?0:seq.t>10?1:seq.t>4?2:3;
+function breakDoor(){seq.on=false;seq.broken=true;showDoorTimer(false);if(puzzleOpen())closeModal();SFX.crack();SFX.hollow();shake=vol.calm?0:.9;flick=1;vib([200,60,200]);cap('[A PORTA CEDEU]');enemy.on=true;enemy.mode='chase';enemy.x=16;enemy.dir=1;enemy.timer=0;seqChase=true;scare=1;$('status').textContent='A PORTA CEDEU // CORRA'}
+setInterval(()=>{if(!seq.on||!started||ended||cine||dead||document.hidden)return;if(dialogue)return;if(paused&&!puzzleOpen())return;seq.t-=.1;seq.thud-=.1;seq.hit=Math.max(0,seq.hit-.08);
+ if(seq.thud<=0){thud();seq.thud=.28+(seq.t/30)*1.1*(.55+Math.random()*.9)}
+ if(seq.t<=0){breakDoor();return}
+ const s=Math.ceil(seq.t),sec=String(s%60).padStart(2,'0');doorTimerEl.textContent='A PORTA CEDE EM 00:'+sec;doorTimerEl.style.animationDuration=(0.25+seq.t/30*0.9)+'s'},100);
+/* ---- resolver ---- */
+function solvedD8(id){
+ if(id==='seq1'||id==='seq2'){SFX.button();say('sealLock1');objective('CORRA PARA A SAÍDA','A trava soltou. Ele ainda está batendo.')}
+ if(id==='seq3'){seq.on=false;showDoorTimer(false);if(puzzleOpen())closeModal();play('stakeKill',()=>{flags.seqDone=true;killT=t;enemy.on=false;seqChase=false;objective('SIGA EM FRENTE','A saída está aberta.');say('stakeAfter');save()})}
+ if(id==='mirrors'){SFX.button();SFX.door();objective('ABRA A PORTA DAS FITAS','A caixa destravou a porta.')}
+ if(id==='tapes'){SFX.button();SFX.sting();objective('SIGA PARA A GALERIA','As fitas terminaram. Alguém sussurrou ao fundo.')}
+}
+const _intD7=interactD7;interactD7=function(id,first){const k=K();
+ if(k>=36){switch(id){
+  case 'next':{const g={36:flags.seq1,37:flags.seq2,38:flags.seq3,39:flags.mirrors,40:flags.tapes}[k];if(g){go(room+1)}else{SFX.lock();say('doorLocked')}return true}
+  case 'sealPanel1':case 'sealPanel2':case 'sealPanel3':{const f='seq'+id.slice(-1);if(flags[f])SFX.button();else openPuzzle(f);return true}
+  case 'bodyBadge':if(!flags.seq3){say('doorLocked');return true}record('CRACHÁ DO CORPO','“HELIX — ENG. — SETOR NÚCLEO.” O nome está manchado.');say('bodyBadge');return true
+  case 'stakeMech':record('MECANISMO DA PAREDE','Uma armadilha de mola rearmada à mão. Alguém sabia que a criatura viria.');say('stakeMech');return true
+  case 'mirA':case 'mirB':case 'mirC':say(id);if(id==='mirA')record('ESPELHO I','O espelho não mente. Só inverte.');if(id==='mirB')record('ESPELHO II','Quatro números. Leia da direita para a esquerda.');return true
+  case 'mirBox':if(flags.mirrors)SFX.button();else openPuzzle('mirrors');return true
+  case 'tapeA':case 'tapeB':case 'tapeC':say(id);record('FITA '+id.slice(-1),scripts[id][0][1]);return true
+  case 'tapeDeck':if(flags.tapes)SFX.button();else openPuzzle('tapes');return true}}
+ return _intD7(id,first)};
+/* ---- sangue / pegadas ---- */
+function poolW(){if(!flags.seq3)return 0;const g=killT===undefined?1:Math.min(1,(t-killT)/9);return 36+g*140}
+function d8update(dt){if(doorTimerEl)doorTimerEl.style.display=(seq.on&&!cine&&!ended&&started)?'block':'none';
+ const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
+ flick=Math.max(0,flick-dt*3);
+ if(pendingChase&&!blocked){chaseDelay-=dt;if(chaseDelay<=0)startChase()}
+ let d=0;if(seq.on&&seq.k){const st=seqStage();d=.28+.5*(1-seq.t/30)+(st>=2?.12*Math.abs(Math.sin(t*9)):0)}
+ else if(seqChase&&enemy.on)d=.55+.25*Math.abs(Math.sin(t*10));
+ seqD=vol.calm?d*.5:d;
+ if(seqChase&&enemy.on&&!blocked&&!vol.calm)shake=Math.max(shake,.08);
+ if(blocked)return;
+ if(K()===38&&flags.seq3&&!hidden&&player.x<poolW()+6){if(bloodyT<=0){say('bloodWarn');SFX.wet();for(let i=0;i<24;i++)splash.push({x:player.x/1+ (Math.random()-.5)*20,y:FLOOR+8,vx:(Math.random()-.5)*90,vy:-50-Math.random()*60,l:.7})}bloodyT=20}
+ if(bloodyT>0){bloodyT-=dt;if(player.move)noise=Math.min(100,noise+dt*22);
+  if(player.move&&Math.abs(player.x-lastPrintX)>13){lastPrintX=player.x;stepN++;const a=prints[K()]=prints[K()]||[];a.push({x:player.x,s:stepN,side:stepN%2});if(a.length>90)a.shift()}}
+ const bt=$('bloodTag');if(bloodyT>0){if(!bt){const e=document.createElement('div');e.id='bloodTag';document.body.appendChild(e)}$('bloodTag').style.display='block';$('bloodTag').textContent='PÉS MELADOS DE SANGUE · 00:'+String(Math.ceil(bloodyT)).padStart(2,'0')}else if(bt)bt.style.display='none'}
+const _fx8base=fx4;fx4=function(k){fx8(k);_fx8base(k)};
+function fx8(k){
+ /* pegadas deixadas no chão */
+ const pr=prints[k];if(pr){for(const p of pr){const age=stepN-p.s,a=Math.max(.2,1-age/70);R(ctx,p.x-3+(p.side?2:-2),FLOOR+5+(p.side?3:0),5,2,'rgba(120,10,10,'+a+')');R(ctx,p.x-3+(p.side?2:-2),FLOOR+4+(p.side?3:0),2,1,'rgba(150,18,18,'+a+')')}}
+ if(SEALED.includes(k)){
+  const solved=flags['seq'+(k-35)];
+  if(seq.on&&seq.k===k){
+   const st=seq.on?seqStage():0,ox=seq.hit>0?Math.sin(t*70)*2.5*seq.hit:0;
+   R(ctx,0,FLOOR-88,38,88,'#171d20');R(ctx,2+ox,FLOOR-84,32,82,'#2a363b');for(let y=FLOOR-78;y<FLOOR-6;y+=14){R(ctx,6+ox,y,2,2,'#4a5a60');R(ctx,28+ox,y,2,2,'#4a5a60')}
+   if(st>=1){L(ctx,14+ox,FLOOR-80,20+ox,FLOOR-52,1,'#05090b');L(ctx,20+ox,FLOOR-52,12+ox,FLOOR-30,1,'#05090b');R(ctx,19+ox,FLOOR-62,1,18,'rgba(210,70,50,.7)')}
+   if(st>=2){R(ctx,8+ox,FLOOR-60,16,22,'#05090b');E(ctx,12+ox,FLOOR-50,2,1.5,'rgba(230,230,200,'+(Math.sin(t*14)>0?.9:.2)+')');E(ctx,19+ox,FLOOR-50,2,1.5,'rgba(230,230,200,'+(Math.sin(t*14+1)>0?.9:.2)+')');for(let i=0;i<6;i++)R(ctx,26+ox,FLOOR-70+i*9,5,1,'rgba(200,60,40,.6)')}
+   if(st>=3){R(ctx,10+ox,FLOOR-84,6,84,'#05090b');for(let i=0;i<8;i++)R(ctx,12+((i*37)%20)+ox,FLOOR-84+((i*53)%78),3,1,'#8a7a5a');for(let i=0;i<4;i++)L(ctx,18+ox,FLOOR-70+i*10,30+ox,FLOOR-64+i*9,2,'#b4bdb2')}
+   if(seq.on&&Math.random()<.03*(1+st)){for(let i=0;i<3;i++)R(ctx,40+Math.random()*30,30+Math.random()*20,1,3,'rgba(160,160,150,.5)')}
+  }else if((seq.broken&&seq.k===k)||(k===38&&flags.seq3)){R(ctx,0,FLOOR-88,38,88,'#05080a');R(ctx,0,FLOOR-88,4,88,'#171d20');R(ctx,34,FLOOR-88,4,88,'#171d20');for(let i=0;i<7;i++)R(ctx,14+i*3,FLOOR-8-(i%3)*3,3,1,'#6a5a3a')}
+  if(seq.on&&Math.random()<flick*.6)R(ctx,0,0,VW,VH,'rgba(0,0,0,.5)');
+  if(seq.on&&seq.t<10&&Math.random()<.02)R(ctx,0,0,VW,VH,'rgba(0,0,0,.7)');
+ }
+ if(k===38&&flags.seq3)goreRoom()}
+const splash=[];
+function goreRoom(){
+ const w=poolW(),r=i=>Math.abs(Math.sin(i*127.1)),gg=w/176;
+ /* manchas grandes e respingos nas paredes */
+ for(let i=0;i<26;i++){const x=6+r(i+11)*200*(gg*.8+.3),y=48+r(i+77)*140,rad=2+r(i+5)*5;E(ctx,x,y,rad,rad*.8,i%2?'#5e0707':'#7d0c0c');for(let j=0;j<5;j++)R(ctx,x+(r(i*9+j)-.5)*rad*4,y+(r(i*7+j)-.5)*rad*3,1+j%2,1+j%3,'#8c1010')}
+ for(let i=0;i<110;i++){const x=6+r(i)*230*(gg*.7+.3),y=44+r(i+99)*150,sz=1+(i%3);R(ctx,x,y,sz,sz+(i%4),i%3?'#6a0808':'#9c1212')}
+ /* escorridos nas paredes (crescem devagar) */
+ const run=killT===undefined?1:Math.min(1,(t-killT)/14);
+ for(let i=0;i<18;i++){const x=8+r(i+300)*190,len=Math.min((20+r(i+400)*(FLOOR-70))*run,FLOOR-50),wd=1+(i%3?0:1);R(ctx,x,46,wd,len,'#5a0606');R(ctx,x,46,1,len,'#7a0a0a');E(ctx,x+wd/2,46+len,wd+1.5,2.5,'#8a0e0e');R(ctx,x,40,wd+1,8,'#6a0808')}
+ /* poça enorme com brilho */
+ E(ctx,70,FLOOR+10,w*1.12,13,'#220202');E(ctx,70,FLOOR+9,w*1.02,11,'#450505');E(ctx,66,FLOOR+8,w*.86,9,'#610808');E(ctx,58,FLOOR+7,w*.55,6,'#850f0f');E(ctx,50,FLOOR+6,w*.28,3,'#a31616');
+ for(let i=0;i<6;i++){const sx=14+r(i+3)*w*.9;R(ctx,sx,FLOOR+5+(i%3)*2,10+r(i)*18,1,'rgba(255,140,120,.22)')}
+ for(let i=0;i<16;i++){const bx=10+r(i+7)*w*1.5,by=FLOOR+3+(i%4)*4;E(ctx,bx,by,2+(i%3),1,'#9a1414')}
+ for(let i=0;i<4;i++){const ph=(t*.8+i*.29)%1,rx=40+i*38;if(rx<w*1.1){E(ctx,rx,FLOOR+9,2+ph*9,.8+ph*2,'rgba(190,40,40,'+(.55*(1-ph)).toFixed(2)+')')}}
+ /* corpo caído: tronco, braços, pernas, cabeça com estaca */
+ R(ctx,32,FLOOR-13,60,12,'#7e8a82');R(ctx,36,FLOOR-15,48,6,'#a2aea4');R(ctx,40,FLOOR-4,48,3,'#4a1010');
+ L(ctx,36,FLOOR-8,6,FLOOR-3,4,'#8f9a92');L(ctx,34,FLOOR-3,12,FLOOR-1,3,'#7e8a82');
+ L(ctx,70,FLOOR-12,88,FLOOR-30,3,'#98a39a');L(ctx,88,FLOOR-30,98,FLOOR-24,2,'#a8b2a8');
+ L(ctx,60,FLOOR-4,76,FLOOR+1,3,'#8f9a92');
+ E(ctx,100,FLOOR-8,12,9,'#c6cec2');E(ctx,104,FLOOR-9,6,5,'#a9b2a6');R(ctx,96,FLOOR-14,3,3,'#05070a');R(ctx,102,FLOOR-13,2,2,'#05070a');
+ E(ctx,106,FLOOR-9,8,5,'#6e0808');E(ctx,108,FLOOR-8,5,3,'#a01414');
+ R(ctx,104,FLOOR-14,42,3,'#8a6a3a');R(ctx,104,FLOOR-14,42,1,'#b69a5a');R(ctx,144,FLOOR-15,6,5,'#c9b27a');
+ for(let i=0;i<5;i++)R(ctx,108+i*6,FLOOR-12+(i%2),2,3+(i%3),'#7a0a0a');
+ /* gotas do teto e da estaca */
+ for(let i=0;i<5;i++){const gx=44+i*30,ph=(t*1.2+i*.33)%1;R(ctx,gx,FLOOR-80+ph*82,1,3,'#9a1414');if(ph>.92)splash.push({x:gx,y:FLOOR+6,vx:(Math.random()-.5)*40,vy:-30-Math.random()*20,l:.5})}
+ const sg=(t*1.4)%1;R(ctx,146,FLOOR-9+sg*14,1,3,'#9a1414');
+ /* respingos de partículas */
+ for(let i=splash.length-1;i>=0;i--){const s=splash[i];s.l-=1/60;s.x+=s.vx/60;s.y+=s.vy/60;s.vy+=140/60;R(ctx,s.x,s.y,1.5,1.5,'#b01818');if(s.l<=0||s.y>FLOOR+16)splash.splice(i,1)}
+ if(splash.length>60)splash.splice(0,20)}
+/* ---- fundos ---- */
+function bgD5(k,c){seed=k*19;
+ if(k>=36&&k<=38){wall(c,'#14181b','#0b0f12');floor(c,'#0e1113');R(c,0,0,VW,30,'#05090c');for(let x=60;x<VW;x+=120)pipe(c,x,30,6,60);
+  for(let i=0;i<8;i++)R(c,60+i*50,FLOOR-3,24,3,i%2?'#a88a2a':'#1a1a1a');
+  R(c,268,118,64,76,'#1a2428');screen(c,278,128,44,30,k===38?'#c8a84a':'#c24b3a');R(c,282,166,36,6,'#34474b');for(let i=0;i<4;i++)R(c,284+i*9,176,6,6,i%2?'#4a5a60':'#2a3a40');
+  door(c,472,'#2a3236');R(c,468,FLOOR-96,8,6,'#c24b3a');
+  if(k===37)crate(c,170,30,24);if(k===36)crate(c,120,26,20);
+  if(k===38){R(c,418,92,52,26,'#263238');R(c,422,98,44,3,'#05090b');R(c,426,104,36,2,'#4a5a60');for(let i=0;i<5;i++)R(c,424+i*8,110,3,4,'#8a6a3a')}return}
+ if(k===39){wall(c,'#11141e','#0a0d15');floor(c,'#12141b');R(c,0,0,VW,30,'#06080e');for(const x of [90,190,290]){R(c,x,52,60,118,'#2c3a4a');R(c,x+4,56,52,110,'#9bb4c4');for(let i=0;i<10;i++)R(c,x+6+i*5,58,2,106,'rgba(255,255,255,.08)');R(c,x+18,90,24,56,'#1b2530');E(c,x+30,84,6,8,'#1b2530');R(c,x,52,60,3,'#51677a')}
+  R(c,370,138,50,52,'#232c31');screen(c,378,146,34,16,'#7fd8c4');R(c,382,170,26,4,'#46555a');door(c,472,'#222c34');return}
+ if(k===40){wall(c,'#171512','#0c0b09');floor(c,'#14110f');R(c,0,0,VW,30,'#070605');for(const x of [30,110]){cabinet(c,x,100,60,108,'#2b2822');for(let y=108;y<196;y+=22)for(let rx=x+8;rx<x+54;rx+=20){E(c,rx+6,y+7,6,6,'#cfc8b4');E(c,rx+6,y+7,2,2,'#14110f')}}
+  R(c,200,150,260,10,'#3e3428');R(c,206,160,6,48,'#3e3428');R(c,450,160,6,48,'#3e3428');for(let i=0;i<3;i++){R(c,210+i*80,134,60,16,'#4a463c');E(c,222+i*80,142,6,6,'#cfc8b4');E(c,248+i*80,142,6,6,'#cfc8b4')}R(c,372,120,70,30,'#2a2e30');screen(c,380,126,28,16,'#7fd8c4');door(c,472,'#2a2a2e');papers(c,10)}
+}
+const _bg4=bgD4;bgD4=function(k,c){if(k>=36){bgD5(k,c);return}_bg4(k,c)};
+/* ---- cena da estaca (muito sangue) ---- */
+const rr=i=>Math.abs(Math.sin(i*127.1+3.7));
+function stakeBG(p){R(ctx,0,0,VW,VH,'#05080a');R(ctx,0,214,VW,56,'#0c1013');for(let x=0;x<VW;x+=48)R(ctx,x,20,1,194,'#0e1418');R(ctx,170,46,80,170,'#02040a');R(ctx,166,42,88,6,'#1a2226');R(ctx,166,42,6,174,'#1a2226');R(ctx,248,42,6,174,'#1a2226');glow(210,130,150,'rgba(200,60,40,.1)')}
+function hatch(open){R(ctx,384,88,70,34,'#1d282d');R(ctx,388,92,62,6+open*16,'#05090b');R(ctx,392,106+open*10,54,3,'#4a5a60')}
+function beast(x,y,sc,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang||0);ctx.scale(sc,sc);drawHollow(0,0);ctx.restore()}
+function spray(x,y,n,tt,pw){for(let i=0;i<n;i++){const a=Math.PI+(rr(i)-.5)*2.6-.2,v=(40+rr(i+50)*180)*pw,px=x+Math.cos(a)*v*tt,py=y+Math.sin(a)*v*tt+260*tt*tt,sz=1+(i%4);if(py<216)R(ctx,px,py,sz,sz+1,i%3?'#7a0a0a':'#b01414');else R(ctx,px,216+(i%5),sz+2,1,'#5a0606')}}
+Object.assign(ART,{
+ stakeA:p=>{stakeBG(p);hatch(0);const door=Math.min(1,p/1.2);R(ctx,172-door*10,48,76*(1-door*.5),168,'#252f33');beast(210,216+Math.sin(p*20)*1,2.5,0);if(p>1.2){R(ctx,0,0,VW,VH,'rgba(255,255,255,'+Math.max(0,.4-(p-1.2))+')')}for(let i=0;i<14;i++)R(ctx,170+rr(i)*80,60+((p*60+i*19)%150),2,2,'#8a7a5a')},
+ stakeB:p=>{stakeBG(p);hatch(Math.min(1,p/.7));beast(210,216,2.5,p>1.5?Math.min(.5,(p-1.5)*.5):0);const f=Math.max(0,Math.min(1,(p-.9)/.35)),sx=420-f*190;if(p>.9)R(ctx,sx,106,70,3,'#8a6a3a'),R(ctx,sx-4,105,6,5,'#c9b27a');
+  if(p>1.25){const tt=p-1.25;R(ctx,0,0,VW,VH,'rgba(255,230,230,'+Math.max(0,.9-tt*2.2)+')');spray(228,102,260,tt,1.4);spray(228,106,120,tt,.7);spray(228,104,60,tt,2.2);R(ctx,0,0,VW,VH,'rgba(120,0,0,'+Math.min(.35,tt*.5)+')');for(let i=0;i<8;i++)R(ctx,204+rr(i)*40,60+tt*40*(1+rr(i+9)),3,10+tt*30,'#7a0a0a')}},
+ stakeC:p=>{stakeBG(p);const g=Math.min(1,p/3),w=34+g*150;R(ctx,0,0,VW,VH,'rgba(60,0,0,.18)');for(let i=0;i<190;i++){const x=10+rr(i)*460,y=24+rr(i+40)*180,s=1+i%4;R(ctx,x,y,s,2+i%6,i%3?'#6a0808':'#a01212')}for(let i=0;i<10;i++)E(ctx,40+rr(i+500)*400,50+rr(i+600)*140,3+i%5,3+i%4,'#5a0606');for(let i=0;i<10;i++){const x=150+rr(i+200)*150;R(ctx,x,44,3,40+Math.min(150,p*30)*rr(i+300),'#5a0606')}
+  E(ctx,210,226,w*1.25,19,'#1c0202');E(ctx,210,224,w*1.15,16,'#2a0303');R(ctx,210-w*.5,222,w,1,'rgba(255,150,130,.2)');E(ctx,210,222,w,13,'#4f0606');E(ctx,206,220,w*.78,10,'#6b0909');E(ctx,200,218,w*.45,6,'#8c1010');
+  ctx.save();ctx.translate(176,222);ctx.rotate(-1.52);ctx.scale(2.5,2.5);drawHollow(0,0);ctx.restore();R(ctx,226,194,82,4,'#8a6a3a');R(ctx,300,193,7,6,'#c9b27a');for(let i=0;i<6;i++){const ph=(p*1.3+i*.31)%1;R(ctx,226+i*14,120+ph*76,2,5,'#9a1414')}if(p>2)R(ctx,0,0,VW,VH,'rgba(0,0,0,'+Math.min(.3,(p-2)*.1)+')')}
+});
+Object.assign(CUTS,{stakeKill:[['stakeA',3.5,'','A porta cede. Algo imenso entra no vão, e a luz desenha o seu corpo.',['bang','crack','hollow']],['stakeB',5,'','Na parede, uma placa desliza. Uma estaca de madeira dispara.',['stake','wet','wet']],['stakeC',7,'NOAH','Ele cai. O sangue não para de sair.',['wet','heart','breathe']]]});
+
+function setRoom(n,fromRight){setRoom0(n,fromRight);d7enter(n)}
 
 resize();requestAnimationFrame(frame);
 
