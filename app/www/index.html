@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HELIUM-278B</title>
+<style>html,body{margin:0;height:100%;background:#05090d;color:#8bc5c9;font-family:monospace;display:flex;align-items:center;justify-content:center;letter-spacing:.3em;font-size:12px}</style></head>
+<body><div id="s">CARREGANDO SINAL…</div>
+<script>
+/* Procura a versão mais recente do jogo no GitHub a cada abertura.
+   Sem internet: usa a última versão baixada; se nunca baixou, usa a que vem dentro do app. */
+(async()=>{
+ const URL=window.GAME_URL||'https://raw.githubusercontent.com/OWNER/REPO/main/game/index.html',KEY='helium_game_html';
+ let html=null;
+ try{const c=new AbortController();setTimeout(()=>c.abort(),7000);
+  const r=await fetch(URL+'?t='+Date.now(),{cache:'no-store',signal:c.signal});
+  if(r.ok){const t=await r.text();if(t.includes('HELIUM-278B')&&t.length>50000){html=t;try{localStorage.setItem(KEY,t)}catch(e){}}}}catch(e){}
+ if(!html){try{html=localStorage.getItem(KEY)}catch(e){}}
+ if(!html){html=await (await fetch('game.html')).text()}
+ document.open();document.write(html);document.close();
+})();
+</script></body></html>
