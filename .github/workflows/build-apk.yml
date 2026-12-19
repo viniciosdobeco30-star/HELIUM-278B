@@ -29,12 +29,16 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../../HELIUM-278B.apk
+      - name: Copiar HTML
+        run: cp game/index.html HELIUM-278B.html
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest
           name: APK mais recente
           body: Baixe o HELIUM-278B.apk e instale no Android. O jogo se atualiza sozinho a cada abertura.
-          files: HELIUM-278B.apk
+          files: |
+            HELIUM-278B.apk
+            HELIUM-278B.html
       - name: Descobrir versão
         id: ver
         run: echo "v=$(grep -o -m1 '· V[0-9.]*' game/index.html | head -1 | sed 's/· V//')" >> $GITHUB_OUTPUT
@@ -42,5 +46,7 @@ jobs:
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           name: HELIUM-278B V${{ steps.ver.outputs.v }}
-          body: Baixe o HELIUM-278B.apk e instale no Android (permita fontes desconhecidas). O jogo se atualiza sozinho a cada abertura.
-          files: HELIUM-278B.apk
+          body: Android: baixe o HELIUM-278B.apk e instale (permita fontes desconhecidas). Computador ou iPhone: baixe o HELIUM-278B.html e abra no navegador. O jogo se atualiza sozinho a cada abertura.
+          files: |
+            HELIUM-278B.apk
+            HELIUM-278B.html
