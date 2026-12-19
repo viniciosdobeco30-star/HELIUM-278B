@@ -1,0 +1,20 @@
+{
+ "name": "HELIUM-278B — THE LAST SIGNAL",
+ "short_name": "HELIUM-278B",
+ "start_url": ".",
+ "display": "fullscreen",
+ "background_color": "#05090d",
+ "theme_color": "#05090d",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
