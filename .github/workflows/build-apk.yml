@@ -35,3 +35,12 @@ jobs:
           name: APK mais recente
           body: Baixe o HELIUM-278B.apk e instale no Android. O jogo se atualiza sozinho a cada abertura.
           files: HELIUM-278B.apk
+      - name: Descobrir versão
+        id: ver
+        run: echo "v=$(grep -o -m1 '· V[0-9.]*' game/index.html | head -1 | sed 's/· V//')" >> $GITHUB_OUTPUT
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: HELIUM-278B V${{ steps.ver.outputs.v }}
+          body: Baixe o HELIUM-278B.apk e instale no Android (permita fontes desconhecidas). O jogo se atualiza sozinho a cada abertura.
+          files: HELIUM-278B.apk
