@@ -46,7 +46,7 @@ jobs:
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           name: HELIUM-278B V${{ steps.ver.outputs.v }}
-          body: Android: baixe o HELIUM-278B.apk e instale (permita fontes desconhecidas). Computador ou iPhone: baixe o HELIUM-278B.html e abra no navegador. O jogo se atualiza sozinho a cada abertura.
+          body: "Android - baixe o HELIUM-278B.apk e instale (permita fontes desconhecidas). Computador ou iPhone - baixe o HELIUM-278B.html e abra no navegador. O jogo se atualiza sozinho a cada abertura."
           files: |
             HELIUM-278B.apk
             HELIUM-278B.html
