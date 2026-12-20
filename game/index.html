@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05090d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d12"><meta name="description" content="HELIUM-278B — THE LAST SIGNAL. Demo 1."><title>HELIUM-278B — THE LAST SIGNAL · V2.5</title>
+<html lang="pt-BR"><head><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#05090d"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d12"><meta name="description" content="HELIUM-278B — THE LAST SIGNAL. Demo 1."><title>HELIUM-278B — THE LAST SIGNAL · V2.52</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap');
 :root{--cyan:#8bc5c9;--white:#d7e1df;--muted:#8ba5a7;--line:#8bc5c955}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#05090d;color:var(--white);font-family:'IBM Plex Mono',monospace}#game{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1a3037,#05090d 100%)}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}@keyframes grain{50%{transform:translate(2%,-1%)}}.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 30%,rgba(0,0,0,.78) 100%)}.hud{position:absolute;inset:0;pointer-events:none;padding:clamp(12px,3vw,28px);display:flex;flex-direction:column;justify-content:space-between}.top,.bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font:600 clamp(15px,2.4vw,22px) Rajdhani,sans-serif;letter-spacing:.22em}.brand small{display:block;font:9px 'IBM Plex Mono';letter-spacing:.15em;color:#789397;margin-top:4px}.chapter{text-align:right;font-size:9px;line-height:1.8;letter-spacing:.12em;color:#8ba5a7}.chapter b{color:#d6e5e2}.bottom{align-items:flex-end}.objective{font-size:9px;line-height:1.8;color:#91a9a9;max-width:65%;text-shadow:0 2px 8px #000}.objective strong{display:block;color:#dce8e5;font-size:10px;font-weight:500}.battery{width:115px;font-size:8px;color:#8da5a6;letter-spacing:.1em}.bar{height:3px;background:#263a3e;margin-top:6px}.bar i{display:block;height:100%;width:100%;background:#a6d4ce;transition:width .2s}.prompt{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);font-size:9px;letter-spacing:.1em;color:#d5e7e3;background:#050c10dd;border:1px solid var(--line);padding:10px 14px;opacity:0;white-space:nowrap;pointer-events:none}.prompt.show{opacity:1}.dialogue{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(700px,90%);padding:17px 20px;background:linear-gradient(135deg,#081116f5,#0c1c21f2);border:1px solid var(--line);box-shadow:0 18px 70px #000;display:none;z-index:4}.dialogue.show{display:block}.speaker{font-size:8px;letter-spacing:.2em;color:var(--cyan);margin-bottom:8px}.line{font:500 clamp(15px,2.2vw,19px) Rajdhani,sans-serif;line-height:1.5;min-height:28px}.continue{margin-top:10px;text-align:right;color:#7f9c9f;font-size:8px}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#03080bea;z-index:8;padding:20px}.panel{width:min(590px,100%);max-height:90%;overflow:auto;border:1px solid var(--line);background:linear-gradient(145deg,#112228f5,#050c10fa);padding:clamp(20px,5vw,40px);box-shadow:0 30px 100px #000}.eyebrow{font-size:8px;letter-spacing:.22em;color:#85b9bc}.title{font:700 clamp(36px,8vw,60px)/.95 Rajdhani,sans-serif;letter-spacing:.08em;margin:16px 0 8px}.subtitle{font:500 14px Rajdhani,sans-serif;letter-spacing:.3em;color:#8db6b7}.rule{height:1px;background:linear-gradient(90deg,#83b9ba,transparent);margin:20px 0}.desc{font-size:10px;line-height:2;color:#9bb0af}.btn{margin-top:17px;background:transparent;border:1px solid var(--cyan);color:#dce9e6;padding:12px 16px;font:500 9px 'IBM Plex Mono';letter-spacing:.13em;cursor:pointer}.btn:active,.choice:active{background:#18363a}.hint{font-size:8px;color:#6e898c;margin-top:13px;line-height:1.8}.touch{position:absolute;bottom:78px;left:16px;right:16px;display:none;justify-content:space-between;pointer-events:none;z-index:3}.touchgroup{display:flex;gap:9px}.touch button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid #71999a66;background:#08171bbd;color:#d4e5e1;font-size:19px;backdrop-filter:blur(8px);touch-action:none}.touch button:active{background:#31545a}.touch .interactBtn{font-size:9px;width:66px;border-radius:28px}.flash{position:absolute;inset:0;background:#d8ffff;opacity:0;pointer-events:none}.flash.hit{animation:flash .3s}@keyframes flash{to{opacity:0}}.status{position:absolute;top:82px;left:clamp(12px,3vw,28px);font-size:7px;letter-spacing:.13em;color:#769397;opacity:.85;pointer-events:none}.filmflash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 70% 42%,#91d2cc18,transparent 45%)}.filmflash.active{animation:pulse 5s ease-in-out infinite}.hud{filter:drop-shadow(0 2px 5px #000)}canvas{image-rendering:pixelated;filter:contrast(1.16) saturate(.68) brightness(.88)}.vignette{background:radial-gradient(ellipse at 50% 46%,transparent 24%,rgba(0,0,0,.38) 68%,rgba(0,0,0,.88) 100%)}@keyframes pulse{50%{opacity:.8}}.toolrow{position:absolute;top:50%;right:14px;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:3}.toolrow button{background:#071318dd;border:1px solid var(--line);color:#b9d1ce;padding:9px 10px;font:8px 'IBM Plex Mono';letter-spacing:.08em;backdrop-filter:blur(6px)}.modal{position:absolute;inset:0;background:#02070bea;z-index:7;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal .panel{width:min(540px,100%)}.itemlist{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chip{border:1px solid #78999a66;padding:7px 9px;font-size:8px;color:#c8d8d5}.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:11px;background:#0b1a20;border:1px solid #64888b66;color:#d7e1df;font:9px 'IBM Plex Mono'}.meter{height:4px;background:#203238;margin:10px 0}.meter i{display:block;height:100%;background:#a6d4ce}.danger{color:#d28b7d}.small{font-size:8px;color:#809a9b;line-height:1.8}.progress{position:absolute;left:50%;top:17px;transform:translateX(-50%);font-size:7px;letter-spacing:.12em;color:#739397;pointer-events:none;text-align:center}@media(pointer:coarse),(max-width:700px){.touch{display:flex}.bottom{margin-bottom:67px}.prompt{bottom:25%}.dialogue{bottom:17%}.battery{width:90px}.chapter{font-size:7px}.toolrow{right:7px;top:auto;bottom:145px;transform:none}.toolrow button{padding:8px 7px;font-size:7px}.status{top:72px}.progress{top:55px}}
@@ -135,7 +135,7 @@
 @keyframes dtpulse{0%,100%{opacity:1}50%{opacity:.35}}
 #bloodTag{position:fixed;right:12px;top:calc(130px + env(safe-area-inset-top));z-index:99998;color:#e04a4a;font:11px monospace;letter-spacing:.18em;text-shadow:0 0 8px #800;pointer-events:none;display:none;background:#1a0505cc;padding:4px 9px;border-left:2px solid #a01010}
 </style></head><body><div id="game"><canvas id="scene"></canvas><div class="grain"></div><div class="vignette"></div><div class="hud"><div class="top"><div class="brand">HELIUM-278B<small>FIELD RECORD // VESPER SECTOR</small></div><div class="chapter">CHAPTER 01<br><b>THE AWAKENING</b><br><span id="clock">YEAR 27 · 06:14</span></div></div><div class="bottom"><div class="objective"><strong id="objective">OBJETIVO: ACORDE</strong><span id="subobjective">Descubra onde está e encontre uma saída.</span></div><div class="battery">LANTERNA <span id="batteryText">100%</span><div class="bar"><i id="batteryBar"></i></div></div></div></div><div class="status" id="status">ATMOSPHERIC MONITOR // SIGNAL UNSTABLE</div><div class="progress" id="progress">SAFEPOINT-12 · 01 / 09</div><div class="filmflash" id="filmflash"></div><div class="prompt" id="prompt">[ E ] INTERAGIR</div><div class="dialogue" id="dialogue"><div class="speaker" id="speaker"></div><div class="line" id="line"></div><div class="continue">TOQUE / ENTER PARA CONTINUAR ▸</div></div><div class="toolrow"><button id="invBtn">INVENTÁRIO</button><button id="logBtn">REGISTROS</button><button id="mapBtn">MAPA</button><button id="pauseBtn">❚❚ SOM</button></div><div class="touch"><div class="touchgroup"><button id="left">←</button><button id="right">→</button></div><div class="touchgroup act"><button class="small2" id="crouchBtn">AGACHAR</button><button class="small2" id="runBtn">CORRER</button><button id="flashBtn" aria-label="Lanterna">◉</button><button class="interactBtn" id="useBtn">USAR</button></div></div><div class="flash" id="flash"></div>
-<div class="overlay intro-screen" id="intro"><div class="intro-backdrop"><div class="intro-grid"></div><div class="intro-scan"></div><div class="distant-city"></div><div class="intro-water"></div><div class="intro-signal">NO SIGNAL <i></i> SIGNAL FOUND</div></div><div class="panel intro-panel"><div class="intro-topline"><span>HELIX CORPORATION</span><span>ARCHIVE NODE 09 // VESPER</span></div><div class="eyebrow">EMERGENCY ARCHIVE · CLASSIFIED</div><div class="title intro-title">HELIUM-<br><span>278B</span></div><div class="subtitle">THE LAST SIGNAL</div><div style="margin-top:10px;font-size:11px;letter-spacing:.3em;color:#d9e6e0">VERSÃO 2.5</div><div class="intro-divider"><span></span><b>TRANSMISSION RECOVERED</b><span></span></div><div class="intro-meta"><span>YEAR 27</span><span>VESPER · UNKNOWN DATE</span><span>STATUS: CRITICAL</span></div><div class="desc intro-desc">O sinal de emergência de Vesper foi interrompido há 27 anos. Hoje, um transmissor voltou a chamar pelo seu nome.<br><br><span class="radio-quote">“Noah… se estiver me ouvindo, não olhe pela janela.”</span></div><button class="btn intro-start" id="start"><span>▶</span> INICIAR EXPERIÊNCIA</button><button class="btn intro-start" id="soundBtn" style="margin-top:9px">AJUSTAR SOM</button><div class="intro-footer"><div class="control-note">A D / SETAS · MOVER<br>SHIFT CORRER · S AGACHAR<br>E · INTERAGIR &nbsp; F · LANTERNA<br>ENTER · CONTINUAR</div><div class="helix-seal"><b>H</b><small>HELIX<br>09</small></div><div class="control-note right-note">MOBILE<br>CONTROLES NA TELA<br>ARQUIVO DE CAMPO // 001</div></div></div></div>
+<div class="overlay intro-screen" id="intro"><div class="intro-backdrop"><div class="intro-grid"></div><div class="intro-scan"></div><div class="distant-city"></div><div class="intro-water"></div><div class="intro-signal">NO SIGNAL <i></i> SIGNAL FOUND</div></div><div class="panel intro-panel"><div class="intro-topline"><span>HELIX CORPORATION</span><span>ARCHIVE NODE 09 // VESPER</span></div><div class="eyebrow">EMERGENCY ARCHIVE · CLASSIFIED</div><div class="title intro-title">HELIUM-<br><span>278B</span></div><div class="subtitle">THE LAST SIGNAL</div><div style="margin-top:10px;font-size:11px;letter-spacing:.3em;color:#d9e6e0">VERSÃO 2.52</div><div class="intro-divider"><span></span><b>TRANSMISSION RECOVERED</b><span></span></div><div class="intro-meta"><span>YEAR 27</span><span>VESPER · UNKNOWN DATE</span><span>STATUS: CRITICAL</span></div><div class="desc intro-desc">O sinal de emergência de Vesper foi interrompido há 27 anos. Hoje, um transmissor voltou a chamar pelo seu nome.<br><br><span class="radio-quote">“Noah… se estiver me ouvindo, não olhe pela janela.”</span></div><button class="btn intro-start" id="start"><span>▶</span> INICIAR EXPERIÊNCIA</button><button class="btn intro-start" id="soundBtn" style="margin-top:9px">AJUSTAR SOM</button><div class="intro-footer"><div class="control-note">A D / SETAS · MOVER<br>SHIFT CORRER · S AGACHAR<br>E · INTERAGIR &nbsp; F · LANTERNA<br>ENTER · CONTINUAR</div><div class="helix-seal"><b>H</b><small>HELIX<br>09</small></div><div class="control-note right-note">MOBILE<br>CONTROLES NA TELA<br>ARQUIVO DE CAMPO // 001</div></div></div></div>
 <div id="cine"><button id="skipBtn">PULAR ▸▸</button><div id="cineBox"><div id="cineWho"></div><div id="cineText"></div><small>toque para continuar</small></div></div><div id="choice"><div class="panel"><div class="eyebrow">HELIX // MEMÓRIA DE SESSÃO</div><h2 id="choiceTitle"></h2><p id="choiceInfo"></p><button id="keepBtn" class="opt"></button><button id="wipeBtn" class="opt red"></button><button id="backBtn" class="btn">VOLTAR</button></div></div><div id="tapGo">TOQUE PARA ENTRAR NA DEMO 2</div><div class="modal" id="modal"><div class="panel"><div class="eyebrow" id="modalEyebrow">SAFEPOINT-12</div><div class="title" id="modalTitle" style="font-size:34px">INVENTÁRIO</div><div class="rule"></div><div class="desc" id="modalBody"></div><div id="modalExtra"></div><button class="btn" id="closeModal">FECHAR</button></div></div>
 <div class="overlay ending-screen" id="ending" style="display:none"><div class="ending-backdrop"><div class="ending-city"></div><div class="ending-beacon"></div><div class="ending-rain"></div></div><div class="panel demo-complete ending-panel"><div class="ending-topline"><span>HELIX-09 // VESPER SECTOR</span><span>ARCHIVE CLOSED</span></div><div class="eyebrow">INCOMING TRANSMISSION · 07:19</div><div class="ending-signal"><i></i><span> SIGNAL LOST </span><i></i></div><div class="title ending-title">SESSION<br>18</div><div class="subtitle">HELIUM-278B <b> / </b> THE LAST SIGNAL</div><div class="rule"></div><div class="ending-quote">“Se você ainda for meu irmão,<br><strong>vai saber.</strong>”</div><div class="desc ending-story">Você atravessou SAFEPOINT-12, Vesper e a HELIX-09. Dezessete sessões vieram antes desta. A casa de Elena ainda espera, e ninguém sabe qual Noah vai chegar até ela.</div><div class="demo-stamp"><span>ARQUIVO DE CAMPO · 001</span><b>DEMO 01 FINALIZADA</b><small>CAPÍTULOS 01–03 // 20 SALAS</small></div><div class="ending-thanks"><b>OBRIGADO POR JOGAR</b><span>O PRÓXIMO SINAL AINDA NÃO FOI RECEBIDO.</span><strong>A DEMO 2 COMEÇOU</strong></div><button class="btn ending-replay" id="toD2">▶ &nbsp; CONTINUAR PARA A DEMO 2</button> <button class="btn ending-replay" >↺ &nbsp; REINICIAR DEMO 1</button><div class="hint ending-foot">HELIUM-278B · THE LAST SIGNAL <span>TRANSMISSÃO ENCERRADA // FIM DO REGISTRO</span></div></div></div></div>
 <script>
@@ -572,12 +572,12 @@ function toggleFlash(){if(battery>0&&!hidden&&!modalOpen()&&started){flashlight=
 function updateEnemy(dt){
  if(!enemy.on)return;const d=player.x-enemy.x,ad=Math.abs(d)*(vol.easy?1.4:1),front=Math.sign(d)===enemy.dir;
  if(enemy.mode==='gone'){enemy.timer-=dt;if(enemy.timer<=0){enemy.mode='patrol';enemy.x=player.x>240?20:460;enemy.dir=player.x>240?1:-1;[18,25].includes(K())?SFX.hollow():SFX.growl(.8);if(K()===7)SFX.knock();$('status').textContent='PRESENÇA DETECTADA'}return}
- if(hidden){if(enemy.mode==='chase')enemy.mode='patrol';const hx=hideX;if(enemy.mode==='patrol'){enemy.dir=hx>enemy.x?1:-1;enemy.x+=enemy.dir*34*dt;if(Math.abs(enemy.x-hx)<12){enemy.mode='linger';enemy.timer=3.5}}else if(enemy.mode==='linger'){enemy.timer-=dt;if(enemy.timer<=0){enemy.mode='gone';enemy.timer=12;$('status').textContent='OS PASSOS SE AFASTARAM'}}return}
- const sense0=[18,25].includes(K())?noise>(vol.easy?75:55)||(flashlight&&ad<320)||ad<(flags.dark?(player.crouch?16:40):(player.crouch?45:130)):noise>(vol.easy?75:55)||ad<(player.crouch&&!player.move?30:front?(flashlight?200:player.crouch?55:120):40);
+ if(hidden){if(enemy.mode==='chase')enemy.mode='patrol';const hx=hideX;if(enemy.mode==='patrol'){enemy.dir=hx>enemy.x?1:-1;enemy.x+=enemy.dir*48*dt;if(Math.abs(enemy.x-hx)<12){enemy.mode='linger';enemy.timer=3.5}}else if(enemy.mode==='linger'){enemy.timer-=dt;if(enemy.timer<=0){enemy.mode='gone';enemy.timer=12;$('status').textContent='OS PASSOS SE AFASTARAM'}}return}
+ const sense0=[18,25].includes(K())?noise>(vol.easy?75:55)||(flashlight&&ad<320)||ad<(flags.dark?(player.crouch?22:55):(player.crouch?60:175)):noise>(vol.easy?75:55)||ad<(player.crouch&&!player.move?30:front?(flashlight?230:player.crouch?70:165):62);
  const sense=traitSense(sense0,ad);if(sense&&enemy.mode!=='chase'){enemy.mode='chase';[18,25].includes(K())?SFX.hollow():SFX.growl(1);scare=.8;$('status').textContent='ELE VIU VOCÊ // ESCONDA-SE'}
- if(enemy.mode==='chase'){enemy.dir=d>0?1:-1;enemy.x+=enemy.dir*(seqChase?(vol.easy?96:112):(vol.easy?44:58)*traitSpeed(dt))*dt;if(!seqChase&&ad>230&&noise<30)enemy.mode='patrol'}
- else{enemy.mode='patrol';enemy.x+=enemy.dir*24*dt;if(enemy.x<30)enemy.dir=1;if(enemy.x>450)enemy.dir=-1}
- if(!locker&&Math.abs(player.x-enemy.x)<15){die();return}
+ if(enemy.mode==='chase'){enemy.dir=d>0?1:-1;enemy.x+=enemy.dir*(seqChase?(vol.easy?96:116):(vol.easy?66:104)*traitSpeed(dt)*lungeFactor(dt))*dt;if(!seqChase&&ad>380&&noise<12)enemy.mode='patrol'}
+ else{enemy.mode='patrol';enemy.x+=enemy.dir*38*dt;if(enemy.x<30)enemy.dir=1;if(enemy.x>450)enemy.dir=-1}
+ if(!locker&&Math.abs(player.x-enemy.x)<(vol.easy?16:21)){die();return}
 }
 function update(dt){
  t+=dt;updateLocker(dt);d4update(dt);scare=Math.max(0,scare-dt);shake=Math.max(0,shake-dt);player.act=Math.max(0,player.act-dt);
@@ -1112,8 +1112,8 @@ let prevM2='gone',cueT=2,stallT=3,stallNow=0,lurchT=4,capEl=null,capT=0;
 function cap(txt){if(!vol.caps)return;if(!capEl){capEl=document.createElement('div');capEl.id='caption';$('game').appendChild(capEl)}capEl.textContent=txt;capEl.classList.add('on');capT=2.6}
 function traitSense(s0,ad){return mon()==='diver'?(noise>(vol.easy?75:55)||ad<(player.crouch?22:50)):s0}
 function traitSpeed(dt){const m=mon();
- if(m==='hollow'){if(stallNow>0){stallNow-=dt;return 0}stallT-=dt;if(stallT<=0){stallNow=.5;stallT=2.4+Math.random()*1.4;SFX.hollow();cap('[RESPIRAÇÃO OCA — ELE HESITOU]')}return 1.08}
- if(m==='mem'){lurchT-=dt;if(lurchT<=0){enemy.x+=enemy.dir*(vol.easy?16:28);lurchT=3.2+Math.random()*2;SFX.whisper();shake=Math.max(shake,.15);cap('[A PRESENÇA DÁ UM SALTO]')}return .92}
+ if(m==='hollow'){if(stallNow>0){stallNow-=dt;return 0}stallT-=dt;if(stallT<=0){stallNow=.3;stallT=3.4+Math.random()*1.6;SFX.hollow();cap('[RESPIRAÇÃO OCA — ELE HESITOU]')}return 1.08}
+ if(m==='mem'){lurchT-=dt;if(lurchT<=0){enemy.x+=enemy.dir*(vol.easy?24:44);lurchT=2.4+Math.random()*1.6;SFX.whisper();shake=Math.max(shake,.15);cap('[A PRESENÇA DÁ UM SALTO]')}return .92}
  return 1}
 function d5update(dt){d6update(dt);const blocked=!started||ended||dialogue||modalOpen()||paused||document.hidden||cine;
  if(capEl&&capT>0){capT-=dt;if(capT<=0)capEl.classList.remove('on')}
@@ -1318,7 +1318,7 @@ function d7enter(n){try{const k=ORDER[n];seq.on=false;seqChase=false;seqD=0;show
  if(k===31&&!flags.seqDone){delete flags.seq1;delete flags.seq2;delete flags.seq3;pendingChase=true;chaseDelay=1.2}
  else pendingChase=false;
  if(SEALED.includes(k)&&!flags.seqDone&&!flags['seq'+(k-35)])startSealed(k)}catch(e){}}
-function startChase(){pendingChase=false;if(QA)return;enemy.on=true;enemy.mode='chase';enemy.x=-86;enemy.dir=1;enemy.timer=0;seqChase=true;scare=1;SFX.hollow();SFX.heart();cap('[ELE ESTÁ ATRÁS DE VOCÊ — CORRA]');$('status').textContent='CORRA // NÃO OLHE PARA TRÁS';objective('CORRA','Não pare. A porta está à direita.')}
+function startChase(){pendingChase=false;if(QA)return;enemy.on=true;enemy.mode='chase';enemy.x=-118;enemy.dir=1;enemy.timer=0;seqChase=true;scare=1;SFX.hollow();SFX.heart();cap('[ELE ESTÁ ATRÁS DE VOCÊ — CORRA]');$('status').textContent='CORRA // NÃO OLHE PARA TRÁS';objective('CORRA','Não pare. A porta está à direita.')}
 function startSealed(k){seq={on:true,k,t:30,thud:1.1,hit:0,broken:false};setTimeout(()=>{if(seq.on&&seq.k===k){SFX.bang();shake=vol.calm?0:.6;seq.hit=1;vib([60,40,60])}},350);cap('[A PORTA SE FECHA ATRÁS DE VOCÊ]');showDoorTimer(true)}
 function showDoorTimer(on){if(!doorTimerEl){doorTimerEl=document.createElement('div');doorTimerEl.id='doorTimer';document.body.appendChild(doorTimerEl)}doorTimerEl.style.display=on?'block':'none'}
 function thud(){SFX.bang();const st=seqStage();shake=vol.calm?0:Math.max(shake,.22+.1*st);seq.hit=1;flick=1;vib(st>1?[50,30,80]:[40]);if(st>=1&&Math.random()<.35)SFX.hollow();if(st>=2&&Math.random()<.5)SFX.crack();cap('[BATIDAS NA PORTA]')}
@@ -1439,6 +1439,187 @@ Object.assign(ART,{
 Object.assign(CUTS,{stakeKill:[['stakeA',3.5,'','A porta cede. Algo imenso entra no vão, e a luz desenha o seu corpo.',['bang','crack','hollow']],['stakeB',5,'','Na parede, uma placa desliza. Uma estaca de madeira dispara.',['stake','wet','wet']],['stakeC',7,'NOAH','Ele cai. O sangue não para de sair.',['wet','heart','breathe']]]});
 
 function setRoom(n,fromRight){setRoom0(n,fromRight);d7enter(n)}
+
+/* ====== MONSTROS · GRÁFICOS MELHORADOS (V2.5) ====== */
+const poly=(pts,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill()};
+const limb=(a,b,c,w,dark,light)=>{L(ctx,a[0],a[1],b[0],b[1],w+1.5,dark);L(ctx,b[0],b[1],c[0],c[1],w+1.5,dark);L(ctx,a[0],a[1],b[0],b[1],w,light);L(ctx,b[0],b[1],c[0],c[1],w-.6,light);E(ctx,b[0],b[1],w*.62,w*.62,light)};
+const claws=(x,y,dir,col,n=4)=>{for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.35;L(ctx,x,y,x+Math.sin(a)*5+dir*1.5,y+5+Math.cos(a)*3,1,col)}};
+drawHollow=function(x,y){
+ const ch=enemy.mode==='chase',s=Math.sin(t*9)*(ch?7:3),br=Math.sin(t*2.1),tw=Math.sin(t*23)>.86?2.5:0,lean=ch?-3:0;
+ ctx.save();ctx.translate(x,y);
+ E(ctx,0,1,24,4,'rgba(0,0,0,.6)');
+ /* pernas: longas e finas, joelhos para trás */
+ limb([-3,-40],[-7-s*.4,-21],[-9-s,-1],3,'#3b4340','#8f9a92');
+ limb([3,-40],[7+s*.4,-21],[9+s,-1],3,'#3b4340','#a8b2a8');
+ R(ctx,-14-s,-2,9,2,'#77837c');R(ctx,5+s,-2,9,2,'#8e9a92');
+ /* braço de trás */
+ const hx1=-15+s*1.3,hy1=ch?-34:-12;
+ limb([-8,-70+lean],[-18+s*.6,-48],[hx1,hy1],3,'#323a37','#7d8982');claws(hx1,hy1,-1,'#c6cec2');
+ /* tronco curvado */
+ poly([[-9+lean,-76],[10+lean,-74],[8,-58],[5,-40],[-5,-40],[-8,-58]],'#7d8982');
+ poly([[-7+lean,-75],[8+lean,-73],[6,-58],[3,-42],[-3,-42],[-6,-58]],'#b4bdb2');
+ R(ctx,-9+lean,-76,19,2,'#d2d9cd');
+ for(let i=0;i<5;i++){const yy=-70+i*6,w=6-i*.7;L(ctx,-w+lean*(1-i/5),yy,w+lean*(1-i/5),yy+1.5,1,'#3a423e');R(ctx,-w+1+lean*(1-i/5),yy+2,w*2-2,1,'#cdd5ca')}
+ for(let i=0;i<6;i++)R(ctx,-9+lean+i*.3-.5,-74+i*6,2,2,'#97a39b');
+ E(ctx,1+lean,-50+br*.5,3,5,'#1a1214');E(ctx,1+lean,-50+br*.5,1.5,3,'#5a0e0e');
+ for(let i=0;i<3;i++)R(ctx,-2+lean*0.6+i*2,-46+i,1,5+i,'#2a1a1a');
+ /* braço da frente */
+ const hx2=ch?30-s:16-s,hy2=ch?-52+s*.4:-8;
+ limb([8+lean,-72],[ch?22:19-s*.5,ch?-62:-46],[hx2,hy2],3,'#323a37','#c1c9bd');claws(hx2,hy2,1,'#e0e6da');
+ /* pescoço e cabeça alongada */
+ L(ctx,2+lean,-76,4+tw+lean,-82,4,'#9aa59d');
+ const hx=4+tw+lean+(ch?3:0),hy=-87+br*.6+(ch?1:0);
+ E(ctx,hx,hy,7,11,'#9aa59d');E(ctx,hx-.5,hy-.5,6.2,10.3,'#c6cec2');E(ctx,hx-2,hy-4,2.5,4,'#dde3d8');
+ poly([[hx-4,hy+2],[hx+5,hy+2],[hx+4,hy+10],[hx-3,hy+10]],'#aab4ab');
+ const open=ch?3.5:1.5+Math.max(0,Math.sin(t*3))*1.2;
+ R(ctx,hx-4,hy+5,9,open+1.5,'#0b0508');for(let i=0;i<5;i++){R(ctx,hx-3+i*2,hy+5,1,2,'#e6e9df');R(ctx,hx-3+i*2,hy+4+open,1,2,'#d4d8cc')}
+ E(ctx,hx-2.5,hy-3,2.4,3.4,'#05070a');E(ctx,hx+3,hy-3,2.4,3.4,'#05070a');
+ if(ch){R(ctx,hx-3,hy-3,1,1,'#ffe6d8');R(ctx,hx+2.5,hy-3,1,1,'#ffe6d8');glow(hx,hy-3,14,'rgba(255,200,170,.22)')}
+ L(ctx,hx-1,hy-9,hx-2,hy-4,1,'#3b4340');
+ const dp=(t*1.7)%1;R(ctx,hx+1,hy+10+dp*30,1,2,'rgba(20,8,10,'+(1-dp).toFixed(2)+')');
+ ctx.restore()};
+drawMemory=function(x){
+ ctx.save();const bx=Math.round(x),by=FLOOR-44,ch=enemy.mode==='chase',p=Math.sin(t*2);
+ glow(bx,by-6,60,ch?'rgba(120,255,225,.16)':'rgba(70,170,150,.1)');
+ E(ctx,bx,FLOOR+1,32,5,'#000b');
+ /* tentáculos em duas camadas, com brilho na ponta */
+ for(let layer=0;layer<2;layer++)for(let i=0;i<11;i++){const a=i/10*2-1,ph=t*(1.6+layer*.7)+i*1.9,x1=bx+a*30+Math.sin(ph)*(9+layer*4),y1=by+14+Math.sin(t*3+i)*6,x2=bx+a*(28+layer*8)+Math.sin(ph*.8+i*2)*(11+layer*3);
+  ctx.strokeStyle=layer?'#0a1618':(i%2?'#0d2224':'#16403c');ctx.lineWidth=(layer?2:3.5)+(i%3)*.7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(bx+a*8,by+(layer?-4:0));ctx.quadraticCurveTo(x1,y1,x2,FLOOR+2);ctx.stroke();
+  if(!layer&&i%3===0){E(ctx,x2,FLOOR,2,1.2,'rgba(120,255,225,'+(.3+.3*Math.sin(t*4+i)).toFixed(2)+')')}}
+ /* corpo: massa de sombra ondulante */
+ ctx.fillStyle='#07151a';ctx.beginPath();ctx.moveTo(bx-16,by+14);for(let i=0;i<=8;i++){const a=i/8,xx=bx-16+a*32,yy=by-26-Math.sin(a*Math.PI)*8+Math.sin(t*2.5+i*1.3)*2.2;ctx.lineTo(xx,yy)}ctx.lineTo(bx+16,by+14);ctx.closePath();ctx.fill();
+ E(ctx,bx,by-4,15,24,'#0b1d20');E(ctx,bx-4,by-6,7,16,'#0f2a2c');
+ for(let i=0;i<16;i++){const yy=by-24+i*3,xx=bx-10+((i*37+Math.floor(t*6))%21);R(ctx,xx,yy,3+i%3,1,'rgba(150,230,215,.10)')}
+ /* rostos presos na carne */
+ for(let i=0;i<4;i++){const px=bx+Math.sin(t*.9+i*1.7)*8-2,py=by-18+i*11;E(ctx,px,py,4,5,'#7fa89e');E(ctx,px,py,3,4,'#a4c6bc');R(ctx,px-2,py-1,1,2,'#04090a');R(ctx,px+1,py-1,1,2,'#04090a');R(ctx,px-1,py+2,3,1,'#04090a')}
+ /* cabeça-máscara rachada */
+ const hx=bx+enemy.dir*2,hy=by-30;E(ctx,hx,hy,10,12,'#14323a');E(ctx,hx,hy,8.5,10.5,'#cfe5de');E(ctx,hx-2,hy-4,3,4,'#e8f5f0');
+ L(ctx,hx+2,hy-10,hx-1,hy-2,1,'#233a3a');L(ctx,hx-1,hy-2,hx+3,hy+5,1,'#233a3a');
+ E(ctx,hx-3.2,hy-1,2.6,3.6,'#02080a');E(ctx,hx+3.2,hy-1,2.6,3.6,'#02080a');
+ const e=ch?'#ffffff':'#bff5e6';R(ctx,hx-4,hy-2,2,2,e);R(ctx,hx+2,hy-2,2,2,e);if(ch)glow(hx,hy-1,18,'rgba(190,255,240,.3)');
+ R(ctx,hx-3,hy+6,6,ch?3:1,'#02080a');
+ if(Math.sin(t*17)>.93){R(ctx,hx-9,hy-3,18,1,'rgba(190,255,240,.35)')}
+ for(let i=0;i<6;i++){const py=(t*18+i*23)%70;R(ctx,bx+Math.sin(t+i)*20,by+14-py,1,2,'rgba(150,230,215,.4)')}
+ ctx.restore()};
+drawDiver=function(x){
+ const ch=enemy.mode==='chase',b=Math.sin(t*2)*1.5,st=Math.sin(t*(ch?7:3))*6,y=FLOOR-72+b;
+ ctx.save();ctx.translate(Math.round(x),0);ctx.scale(enemy.dir,1);
+ E(ctx,0,FLOOR+2,22,4,'#000a');
+ /* pernas e botas de chumbo */
+ limb([-5,y+46],[-6-st*.4,y+60],[-7-st,FLOOR-3],5,'#0e1614','#22302c');limb([5,y+46],[6+st*.4,y+60],[7+st,FLOOR-3],5,'#0e1614','#2c3d38');
+ R(ctx,-15-st,FLOOR-6,15,7,'#3e3828');R(ctx,-15-st,FLOOR-6,15,2,'#7a6e4c');R(ctx,1+st,FLOOR-6,15,7,'#4c4430');R(ctx,1+st,FLOOR-6,15,2,'#8a7d58');
+ /* tanque nas costas e mangueiras */
+ R(ctx,-21,y+18,10,30,'#3a3626');R(ctx,-20,y+19,3,28,'#7a705a');R(ctx,-19,y+15,6,4,'#a08a58');
+ ctx.strokeStyle='#14191a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-16,y+17);ctx.quadraticCurveTo(-22,y+6+Math.sin(t*3)*2,-8,y+8);ctx.stroke();
+ /* traje com ferrugem e correias */
+ R(ctx,-12,y+22,25,29,'#26352f');R(ctx,-12,y+22,25,3,'#587064');R(ctx,10,y+23,3,27,'#1a2622');
+ for(let i=0;i<6;i++)R(ctx,-9+i*4,y+27+(i*7%9),3,2,'rgba(138,86,50,.55)');
+ R(ctx,-10,y+30,2,18,'#6a6046');R(ctx,8,y+30,2,18,'#6a6046');R(ctx,-12,y+41,25,4,'#7a6e4c');R(ctx,-1,y+40,4,6,'#a08a58');
+ /* braço de trás e braço com arpão */
+ limb([-8,y+27],[-15,y+38+st/3],[-17,y+48+st/2],6,'#16211d','#2a3a35');R(ctx,-21,y+47+st/2,6,6,'#4c4634');
+ limb([9,y+27],[17,y+37],[24,y+40],6,'#16211d','#3a4c45');R(ctx,23,y+38,6,6,'#5a5240');
+ L(ctx,10,y+42,38,y+36,2.2,'#556560');L(ctx,10,y+42,38,y+36,1,'#99a8a2');L(ctx,38,y+36,45,y+32,1.5,'#d6e0d8');L(ctx,38,y+36,45,y+40,1.5,'#d6e0d8');
+ R(ctx,33,y+35,2,3,'#8a3a30');
+ /* capacete de latão */
+ R(ctx,-9,y+22,19,5,'#7a6a40');R(ctx,-9,y+22,19,1,'#d2bb78');
+ E(ctx,1,y+12,14,14,'#4a3e22');E(ctx,1,y+12,12.4,12.4,'#8a7448');E(ctx,-2,y+8,6,6,'#b99f62');E(ctx,-4,y+6,2.4,2.4,'#f1e2b0');
+ for(let i=0;i<6;i++){const a=i/6*6.28;E(ctx,1+Math.cos(a)*11.6,y+12+Math.sin(a)*11.6,1,1,'#2a2210')}
+ E(ctx,6,y+13,7,7,'#2a2416');E(ctx,6,y+13,5.6,5.6,'#07131a');
+ const gl=ch?'#ffd0a0':'#7fd8c8';E(ctx,6,y+13,3,3,gl);glow(6,y+13,ch?22:14,ch?'rgba(255,170,110,.28)':'rgba(120,230,210,.22)');R(ctx,3,y+10,1,2,'rgba(255,255,255,.5)');
+ R(ctx,-2,y-1,5,4,'#a08a58');R(ctx,-1,y-2,3,1,'#d2bb78');
+ ctx.restore();
+ for(let i=0;i<7;i++){const by2=(t*24+i*19)%60,bx2=x-enemy.dir*14+Math.sin(t*3+i)*4;E(ctx,bx2,y+16-by2,1+i%2,1+i%2,'rgba(170,230,225,'+(.55-by2/140).toFixed(2)+')')}
+ if(Math.random()<.04)R(ctx,x-enemy.dir*10,y+18,1,3,'rgba(30,120,110,.5)')};
+
+/* ====== MONSTROS · SANGUE E VELOCIDADE ====== */
+const bl=(x,y,w,h,a=1)=>R(ctx,x,y,w,h,a>=1?'#6a0808':`rgba(106,8,8,${a})`);
+const _hol=drawHollow;drawHollow=function(x,y){_hol(x,y);
+ const ch=enemy.mode==='chase',s=Math.sin(t*9)*(ch?7:3),br=Math.sin(t*2.1),tw=Math.sin(t*23)>.86?2.5:0,lean=ch?-3:0,hx=4+tw+lean+(ch?3:0),hy=-87+br*.6+(ch?1:0);
+ ctx.save();ctx.translate(x,y);
+ /* torso encharcado */
+ R(ctx,-6+lean,-72,13,4,'#7a0a0a');R(ctx,-4+lean,-67,3,16,'#6a0808');R(ctx,2+lean,-66,2,22,'#8c1010');R(ctx,-7+lean,-58,6,3,'#5a0606');E(ctx,1+lean,-50,4,5,'#7a0a0a');
+ for(let i=0;i<7;i++)R(ctx,-7+lean+i*2,-72+((i*5)%14),1,2+(i%3),'#a01414');
+ /* boca e queixo cobertos */
+ R(ctx,hx-4,hy+4,9,6,'#5a0606');R(ctx,hx-3,hy+9,7,3,'#7a0a0a');R(ctx,hx-2,hy+11,2,6+Math.sin(t*3)*1.5,'#6a0808');R(ctx,hx+2,hy+11,1,10+Math.sin(t*2.3)*2,'#8c1010');
+ L(ctx,hx-3,hy-6,hx-3,hy+3,1,'#7a0a0a');L(ctx,hx+3,hy-5,hx+4,hy+4,1,'#6a0808');
+ /* mãos ensanguentadas */
+ const hx2=ch?30-s:16-s,hy2=ch?-52+s*.4:-8,hx1=-15+s*1.3,hy1=ch?-34:-12;
+ E(ctx,hx2,hy2,4,4,'#7a0a0a');E(ctx,hx1,hy1,4,4,'#6a0808');R(ctx,hx2-1,hy2+3,1,5+Math.sin(t*4)*2,'#a01414');R(ctx,hx1,hy1+3,1,6+Math.sin(t*3.2)*2,'#8c1010');
+ /* gotas caindo ao chão */
+ for(let i=0;i<3;i++){const ph=(t*1.5+i*.37)%1;R(ctx,[hx2,hx1,hx][i],([hy2,hy1,hy+12][i])+ph*(-[hy2,hy1,hy+12][i]),1,2,'rgba(150,12,12,'+(1-ph*.6).toFixed(2)+')')}
+ if(ch){glow(hx,hy-2,22,'rgba(255,40,30,.14)')}
+ ctx.restore()};
+const _mem=drawMemory;drawMemory=function(x){_mem(x);
+ const bx=Math.round(x),by=FLOOR-44,ch=enemy.mode==='chase',hx=bx+enemy.dir*2,hy=by-30;
+ ctx.save();
+ /* lágrimas de sangue na máscara */
+ for(const dx of [-3.2,3.2]){const ln=9+Math.sin(t*2+dx)*3+(ch?6:0);R(ctx,hx+dx-.5,hy+1,1.6,ln,'#8c0e0e');R(ctx,hx+dx-.5,hy+ln,2.4,1.5,'#b01414')}
+ R(ctx,hx-1,hy-9,2,6,'#7a0a0a');L(ctx,hx-6,hy-6,hx-3,hy-1,1,'#7a0a0a');E(ctx,hx+4,hy+5,2.5,1.5,'#7a0a0a');
+ /* rostos sangrando e carne aberta */
+ for(let i=0;i<4;i++){const px=bx+Math.sin(t*.9+i*1.7)*8-2,py=by-18+i*11;R(ctx,px-2,py+3,1,4+i,'#8c0e0e');R(ctx,px+1,py-4,1,3,'#7a0a0a')}
+ for(let i=0;i<5;i++){const yy=by-20+i*8;L(ctx,bx-8+Math.sin(t+i)*2,yy,bx+9,yy+3,1,'rgba(150,15,15,.65)')}
+ E(ctx,bx,by+2,5,6,'rgba(110,8,8,.55)');
+ for(let i=0;i<4;i++){const ph=(t*1.2+i*.31)%1;R(ctx,bx-12+i*8,by+8+ph*(FLOOR-by-6),1,3,'rgba(160,15,15,'+(1-ph*.5).toFixed(2)+')')}
+ if(ch)glow(hx,hy,26,'rgba(255,30,30,.16)');
+ ctx.restore()};
+const _div=drawDiver;drawDiver=function(x){_div(x);
+ const ch=enemy.mode==='chase',b=Math.sin(t*2)*1.5,st=Math.sin(t*(ch?7:3))*6,y=FLOOR-72+b;
+ ctx.save();ctx.translate(Math.round(x),0);ctx.scale(enemy.dir,1);
+ /* traje manchado */
+ R(ctx,-10,y+24,8,9,'#6a0808');R(ctx,-4,y+28,12,14,'#7a0a0a');R(ctx,2,y+42,10,5,'#5a0606');R(ctx,-9,y+36,3,12,'#8c1010');E(ctx,3,y+34,4,6,'#6a0808');
+ for(let i=0;i<9;i++)R(ctx,-9+i*2.4,y+25+((i*7)%22),1+(i%2),2+(i%3),'#a01414');
+ /* capacete: rachadura e sangue escorrendo do visor */
+ L(ctx,9,y+8,5,y+13,1,'#d8e0d8');L(ctx,5,y+13,9,y+19,1,'#d8e0d8');R(ctx,3,y+17,5,3,'#7a0a0a');R(ctx,5,y+18,1,7+Math.sin(t*2)*2,'#9a1010');R(ctx,0,y+22,3,6,'#6a0808');
+ R(ctx,-6,y+10,4,2,'#7a0a0a');
+ /* arpão e mão com sangue */
+ L(ctx,38,y+36,45,y+32,1.5,'#9a1010');L(ctx,38,y+36,45,y+40,1.5,'#9a1010');R(ctx,29,y+34,9,3,'#6a0808');R(ctx,23,y+40,1,6+Math.sin(t*4)*2,'#a01414');
+ ctx.restore();
+ for(let i=0;i<3;i++){const ph=(t*1.4+i*.34)%1;R(ctx,Math.round(x)+enemy.dir*(23+i*8),y+44+ph*(FLOOR-y-44),1,3,'rgba(160,15,15,'+(1-ph*.5).toFixed(2)+')')}
+ if(ch)glow(Math.round(x)+enemy.dir*6,y+13,24,'rgba(255,60,30,.2)')};
+/* sangue que pinga dos monstros no chão */
+const mblood={};let mbLast=0;
+const _fx10=fx4;fx4=function(k){
+ try{const a=mblood[k]=mblood[k]||[];
+ if(enemy.on&&enemy.mode!=='gone'&&K()===k&&started&&!paused&&!cine&&t-mbLast>(enemy.mode==='chase'?.2:.42)){mbLast=t;const n=enemy.mode==='chase'?2:1;for(let i=0;i<n;i++)a.push({x:enemy.x+(Math.random()-.5)*16,y:FLOOR+3+Math.random()*13,w:1.5+Math.random()*3.2,t0:t,s:Math.random()<.25});if(a.length>80)a.splice(0,a.length-80)}
+ for(const p of a){const age=t-p.t0,fade=Math.max(.45,1-(t-p.t0)/120);
+  E(ctx,p.x,p.y,p.w*1.5,p.w*.5,'rgba(70,4,4,'+fade.toFixed(2)+')');E(ctx,p.x-.5,p.y-.2,p.w,p.w*.32,'rgba(130,14,14,'+fade.toFixed(2)+')');
+  if(p.s)R(ctx,p.x+p.w*1.5,p.y-.5,2+p.w,1,'rgba(110,8,8,'+fade.toFixed(2)+')');
+  if(age<.5){const r=age/.5;E(ctx,p.x,p.y,p.w*1.5+r*7,p.w*.5+r*2.2,'rgba(170,25,25,'+((1-r)*.5).toFixed(2)+')');R(ctx,p.x,p.y-14*(1-r*r),1,3,'rgba(160,14,14,'+(1-r).toFixed(2)+')')}}
+ }catch(e){}
+ _fx10(k)};
+
+/* ====== MORTES COM SANGUE + CAÇADA MAIS DIFÍCIL ====== */
+let lungeT=2.5,lungeNow=0;
+function lungeFactor(dt){if(enemy.mode!=='chase'||hidden){lungeNow=0;return 1}
+ if(lungeNow>0){lungeNow-=dt;return vol.easy?1.25:1.55}
+ lungeT-=dt;if(lungeT<=0){lungeNow=.75;lungeT=2.8+Math.random()*1.8;SFX.growl(1);shake=Math.max(shake,.25);cap('[ELE DISPARA NA SUA DIREÇÃO]');vib([40,20,60])}return 1}
+function killBG(p,kind){R(ctx,0,0,VW,VH,'#04070a');R(ctx,0,196,VW,74,'#0a0e11');for(let x=0;x<VW;x+=60)R(ctx,x,0,1,196,'#0b1115');glow(240,120,200,kind==='mem'?'rgba(120,255,225,.12)':kind==='diver'?'rgba(255,170,110,.10)':'rgba(200,50,40,.16)')}
+function bigMon(kind,sc,Y,xo){const m0=enemy.mode,d0=enemy.dir;enemy.mode='chase';enemy.dir=-1;ctx.save();ctx.translate(240+(xo||0),Y);ctx.scale(sc,sc);
+ if(kind==='hollow')drawHollow(0,0);else{ctx.translate(0,-FLOOR);if(kind==='mem')drawMemory(0);else drawDiver(0)}
+ ctx.restore();enemy.mode=m0;enemy.dir=d0}
+function bloodWash(p,a0,n){R(ctx,0,0,VW,VH,'rgba(110,0,0,'+Math.min(.88,a0+p*.35).toFixed(2)+')');
+ for(let i=0;i<n;i++){const x=rr(i)*VW,y=rr(i+60)*VH,g=Math.min(1,p*1.3-rr(i+9)*.6);if(g<=0)continue;const r=2+g*(6+rr(i+3)*16);E(ctx,x,y,r,r*.7,i%3?'#6a0606':'#8c0e0e');R(ctx,x+r*.4,y,r*1.4,1.5,'#6a0606');E(ctx,x-r*.3,y-r*.2,r*.18,r*.12,'#b02020')}
+ for(let i=0;i<22;i++){const x=rr(i+200)*VW,ln=Math.min(VH,p*(40+rr(i+300)*90));R(ctx,x,0,2+i%3,ln,'#5a0606');E(ctx,x+1,ln,2.5,3.5,'#8c1010')}}
+function killShotA(kind){return p=>{killBG(p,kind);const sc=(kind==='hollow'?2.1:kind==='mem'?3:2.4)+p*(kind==='hollow'?.9:.7),Y=kind==='hollow'?318+p*40:kind==='mem'?300+p*30:300+p*34;
+  ctx.save();if(!vol.calm)ctx.translate((Math.random()-.5)*p*3,(Math.random()-.5)*p*3);bigMon(kind,sc,Y,Math.sin(p*14)*2);ctx.restore();
+  R(ctx,0,0,VW,VH,'rgba(90,0,0,'+Math.min(.5,p*.2).toFixed(2)+')');for(let i=0;i<Math.floor(p*14);i++)R(ctx,rr(i)*VW,rr(i+7)*VH,1+i%3,2+i%4,'#8c1010');
+  const bw=Math.min(40,p*20);R(ctx,0,0,VW,bw*.5,'#000');R(ctx,0,VH-bw*.5,VW,bw*.5,'#000')}}
+function killShotB(kind){return p=>{killBG(p,kind);
+  if(kind==='hollow'){for(let i=0;i<3;i++){const g=Math.max(0,Math.min(1,(p-.15-i*.18)/.18));if(g>0){L(ctx,70+i*120,20,150+i*120,250,3,'rgba(240,235,225,'+(1-Math.min(1,p/1.2)).toFixed(2)+')');L(ctx,70+i*120,20,70+i*120+80*g,20+230*g,5,'#9a1010')}}}
+  if(kind==='mem'){for(let i=0;i<7;i++){const g=Math.min(1,p/.9),px=70+i*56,py=70+(i%3)*50;E(ctx,px,py,10+g*14,14+g*20,'rgba(190,235,225,'+(.8-p*.2).toFixed(2)+')');E(ctx,px-4,py-3,3,5,'#03090b');E(ctx,px+4,py-3,3,5,'#03090b');E(ctx,px,py+8+g*3,4,3+g*8,'#03090b')}}
+  if(kind==='diver'){const g=Math.min(1,p/.35);L(ctx,240,VH+30,240,VH-190*g,7,'#8f9a96');L(ctx,240,VH-190*g,230,VH-208*g,5,'#d6e0d8');L(ctx,240,VH-190*g,250,VH-208*g,5,'#d6e0d8');R(ctx,236,VH-190*g+6,8,50,'#7a0a0a')}
+  if(p>.2){const tt=p-.2;spray(240,150,260,tt,1.5);spray(240,140,140,tt,.8);spray(240,160,70,tt,2.3)}
+  bloodWash(Math.max(0,p-.25),.1,70);
+  if(p>.2&&p<.45)R(ctx,0,0,VW,VH,'rgba(255,230,230,'+(.7-(p-.2)*2.8).toFixed(2)+')');
+  const f=Math.max(0,(p-2.2)/.8);if(f>0)R(ctx,0,0,VW,VH,'rgba(0,0,0,'+Math.min(1,f)+')')}}
+for(const k of ['hollow','mem','diver']){ART['killA_'+k]=killShotA(k);ART['killB_'+k]=killShotB(k)}
+Object.assign(CUTS,{
+ kill_hollow:[['killA_hollow',2.1,'','',['hollow','growl']],['killB_hollow',3,'','',['crack','wet','wet','heart']]],
+ kill_mem:[['killA_mem',2.1,'','',['whisper','hollow']],['killB_mem',3,'','',['crack','wet','whisper','wet']]],
+ kill_diver:[['killA_diver',2.1,'','',['knock','growl']],['killB_diver',3,'','',['stake','wet','wet','heart']]]});
+const _playK=play;play=function(name,done){
+ if(name==='death'&&enemy.on&&enemy.mode!=='gone'&&Math.abs(player.x-enemy.x)<80&&!QA){const kn='kill_'+mon();if(CUTS[kn])return _playK(kn,()=>_playK('death',done))}
+ return _playK(name,done)};
 
 resize();requestAnimationFrame(frame);
 
