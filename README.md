@@ -8,6 +8,8 @@ Jogo de terror psicológico 2D em pixel art, feito em código (HTML, CSS e JavaS
 
 - **Demo 1 — The Silent City:** 20 salas, do abrigo SAFEPOINT-12 até a torre de comunicação.
 - **Demo 2 — The Voice Below:** 11 salas, com labirintos, monstros que matam e uma descida até o fundo do oceano.
+- **Demo 3 (capítulo 6):** 14 salas, com perseguições e o desfecho dos três monstros.
+- **Demo 4 (capítulo 7 — The Second Noah, parte 1):** 10 salas.
 - Cenas animadas, trilha e sons gerados por código, e finais secretos.
 
 ## Como jogar
@@ -19,7 +21,7 @@ Jogo de terror psicológico 2D em pixel art, feito em código (HTML, CSS e JavaS
 | Agachar | S | AGACHAR |
 | Interagir | E | USAR |
 | Lanterna | F | ◉ |
-| Pausa e opções | Esc | ❚❚ SOM |
+| Pausa e opções | Esc | ❚❚ PAUSE |
 | Dica da sala | H | menu de pausa |
 
 Dicas: o ruído chama os monstros, então agache para andar em silêncio. Armários servem de esconderijo. Os enigmas são digitados e a resposta sempre sai de algo que você leu, por isso consulte os Registros.
