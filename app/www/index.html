@@ -2,16 +2,21 @@
 <style>html,body{margin:0;height:100%;background:#05090d;color:#8bc5c9;font-family:monospace;display:flex;align-items:center;justify-content:center;letter-spacing:.3em;font-size:12px}</style></head>
 <body><div id="s">CARREGANDO SINAL…</div>
 <script>
-/* Procura a versão mais recente do jogo no GitHub a cada abertura.
-   Sem internet: usa a última versão baixada; se nunca baixou, usa a que vem dentro do app. */
+/* Abre sempre a versão MAIS NOVA entre: a do GitHub, a última baixada e a que vem dentro do app.
+   O progresso fica salvo no aparelho e não é apagado pela atualização. */
 (async()=>{
  const URL=window.GAME_URL||'https://raw.githubusercontent.com/OWNER/REPO/main/game/index.html',KEY='helium_game_html';
- let html=null;
- try{const c=new AbortController();setTimeout(()=>c.abort(),7000);
-  const r=await fetch(URL+'?t='+Date.now(),{cache:'no-store',signal:c.signal});
-  if(r.ok){const t=await r.text();if(t.includes('HELIUM-278B')&&t.length>50000){html=t;try{localStorage.setItem(KEY,t)}catch(e){}}}}catch(e){}
- if(!html){try{html=localStorage.getItem(KEY)}catch(e){}}
- if(!html){html=await (await fetch('game.html')).text()}
+ const msg=t=>{document.getElementById('s').textContent=t};
+ const ok=t=>t&&t.length>50000&&t.includes('HELIUM-278B')&&t.trimEnd().endsWith('</html>');
+ const ver=t=>{const m=t&&t.match(/<title>[^<]*V([\d.]+)<\/title>/);return m?parseFloat(m[1]):0};
+ const get=async(u,ms)=>{try{const c=new AbortController(),id=setTimeout(()=>c.abort(),ms);const r=await fetch(u,{cache:'no-store',signal:c.signal});const t=r.ok?await r.text():null;clearTimeout(id);return ok(t)?t:null}catch(e){return null}};
+ let cached=null;try{cached=localStorage.getItem(KEY)}catch(e){}
+ const bundled=await get('game.html',7000);
+ msg('PROCURANDO ATUALIZAÇÃO…');
+ const net=await get(URL+'?t='+Date.now(),12000);
+ let html=null;for(const t of [net,cached,bundled])if(ok(t)&&(!html||ver(t)>ver(html)))html=t;
+ if(!html){msg('SEM SINAL · TOQUE PARA TENTAR DE NOVO');document.body.onclick=()=>location.reload();return}
+ if(html!==cached){try{localStorage.removeItem(KEY);localStorage.setItem(KEY,html)}catch(e){}}
  document.open();document.write(html);document.close();
 })();
 </script></body></html>
